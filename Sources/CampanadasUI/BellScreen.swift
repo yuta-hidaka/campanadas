@@ -70,7 +70,7 @@
                 Label(
                   localized("start"), systemImage: "play.fill")
               }
-              .accessibilityIdentifier("start-rehearsal")
+              .accessibilityIdentifier("start-rehearsal").disabled(session.scheduling)
               .buttonStyle(.borderedProminent).controlSize(.large)
               Text(localized("hint")).font(
                 .footnote)
@@ -78,11 +78,12 @@
                 Task { await session.toggleReminder(test: test) }
               } label: {
                 Label(
-                  session.reminder
+                  session.reminder && !test
                     ? localized("cancelAlert")
                     : (test ? localized("testAlert") : localized("remind")), systemImage: "bell"
                 )
-              }.buttonStyle(.bordered)
+              }.buttonStyle(.bordered).disabled(session.scheduling).accessibilityIdentifier(
+                "alerts")
               if test {
                 Button(localized("store")) { showTipTest.toggle() }.accessibilityIdentifier(
                   "test-store")
@@ -102,6 +103,7 @@
         }
         .onChange(of: Int(now.timeIntervalSince1970), initial: true) { _, _ in
           if test { return }
+          if face.second % 10 == 0 || face.second == 36 { session.showCountdown(at: now) }
           let keepAwake = face.month == 12 && face.day == 31 && face.hour == 23 && face.minute >= 55
           if UIApplication.shared.isIdleTimerDisabled != keepAwake {
             UIApplication.shared.isIdleTimerDisabled = keepAwake
@@ -133,6 +135,7 @@
       .tint(Color(red: 0.20, green: 0.38, blue: 0.17))
       .task {
         await session.restore()
+        if !test { session.showCountdown(at: Date()) }
         #if DEBUG
           if !test && storeTest {
             session.start(Crossing(midnight: Date().addingTimeInterval(25), practice: true))
@@ -141,7 +144,12 @@
       }
       .task { await NewYearTip.observe(tip) }
       .onChange(of: phase) { _, next in
-        if next == .active { Task { await session.becameActive() } }
+        if next == .active {
+          Task {
+            await session.becameActive()
+            if !test { session.showCountdown(at: Date()) }
+          }
+        }
       }
     }
 

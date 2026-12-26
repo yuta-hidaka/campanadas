@@ -7,7 +7,11 @@ Android. The native app has no advertising SDKs or tracking.
 ## Live event
 
 Open LasCampanadas before 23:59:36 local time on December 31. The optional
-annual notification at 23:58 is a reminder to open the app. It cannot launch
+local reminders run on Dec 30 at 18:00, Dec 31 at 18:00, 23:00, 23:50
+and 23:58, then Jan 1 at midnight. Open the app on Dec 31 from 18:00
+for the countdown. On iOS 26+, enabling reminders also requests a scheduled
+Live Activity for the upcoming Dec 31 at 18:00. Its alert replaces the
+evening notification if accepted. A reminder cannot launch
 audio on its own. Once playback begins, the continuous recording can play
 while locked. A Live Activity shows the countdown and remaining grapes when
 enabled. Force quitting stops playback. TEST uses a separate 72-second run.
@@ -18,7 +22,9 @@ The optional production tip appears on January 1 after the finale, or from
 
 - PhoneRehearsal builds CampanadasTest separately. Tap TEST and go Home
   during the bells. Return during the finale and again after playback.
-  The optional eight-second notification can be tested separately.
+  Tap Test alerts and Live Activity, then go Home or lock the phone.
+  The six sample alerts fire at 4, 8, 12, 16, 20 and 25 seconds.
+  Focus settings may silence them. End test cancels outstanding samples.
 - The Apple purchase screen test uses the local Tips.storekit fixture with
   the development build. Its price has no effect on App Store pricing.
 - Use Product > Test in PhoneRehearsal to test the Home transitions.

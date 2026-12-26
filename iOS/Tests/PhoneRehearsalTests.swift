@@ -90,7 +90,9 @@ final class PhoneRehearsalTests: XCTestCase {
     shot.name = "Greeting"
     shot.lifetime = .keepAlways
     add(shot)
-    XCTAssertTrue(app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists || app.buttons["コピー"].exists || app.navigationBars.firstMatch.exists)
+    XCTAssertTrue(
+      app.otherElements["ActivityListView"].exists || app.buttons["Copy"].exists
+        || app.buttons["コピー"].exists || app.navigationBars.firstMatch.exists)
   }
 
   @MainActor
@@ -113,8 +115,9 @@ final class PhoneRehearsalTests: XCTestCase {
     XCTAssertTrue(app.buttons["tip-small"].waitForExistence(timeout: 5))
     XCTAssertFalse(app.textFields["amount"].exists)
     XCTAssertFalse(app.buttons["tip-extra"].exists)
-    for (name, price) in [("small","100"), ("large","500"), ("toast","1000")] {
-      XCTAssertTrue(app.buttons["tip-" + name].label.replacingOccurrences(of: ",", with: "").contains(price))
+    for (name, price) in [("small", "100"), ("large", "500"), ("toast", "1000")] {
+      XCTAssertTrue(
+        app.buttons["tip-" + name].label.replacingOccurrences(of: ",", with: "").contains(price))
     }
     app.buttons["tip-more"].tap()
     let confirm = app.buttons["tip-extra"]
@@ -157,34 +160,55 @@ final class PhoneRehearsalTests: XCTestCase {
   }
 }
 
-#if targetEnvironment(simulator)
-  extension PhoneRehearsalTests {
-    @MainActor
-    func testNotification() {
-      continueAfterFailure = false
-      let app = XCUIApplication()
-      app.launchArguments = ["-AppleLanguages", "(ja)"]
-      app.launch()
-      let request = app.buttons["通知テスト · 8秒後"]
-      XCTAssertTrue(request.waitForExistence(timeout: 10))
-      request.tap()
-      let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-      let permission = springboard.alerts.firstMatch
-      if permission.waitForExistence(timeout: 3) {
-        let allow = permission.buttons.matching(
-          NSPredicate(format: "label IN %@", ["Allow", "許可"])
-        ).firstMatch
-        XCTAssertTrue(allow.exists)
-        allow.tap()
-      }
-      XCTAssertTrue(app.staticTexts["8秒後に通知します。ホーム画面に戻ってください。"].waitForExistence(timeout: 3))
-      XCUIDevice.shared.press(.home)
-      let banner = springboard.staticTexts.matching(
-        NSPredicate(format: "label CONTAINS %@", "通知テストです")
+extension PhoneRehearsalTests {
+  @MainActor
+  func testNotification() throws {
+    try configureTestStore()
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-AppleLanguages", "(ja)"]
+    app.launch()
+    let request = app.buttons["alerts"]
+    XCTAssertTrue(request.waitForExistence(timeout: 10))
+    request.tap()
+    let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    let permission = springboard.alerts.firstMatch
+    if permission.waitForExistence(timeout: 1.5) {
+      let allow = permission.buttons.matching(
+        NSPredicate(format: "label IN %@", ["Allow", "許可"])
       ).firstMatch
-      XCTAssertTrue(banner.waitForExistence(timeout: 12))
-      banner.tap()
-      XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+      if allow.exists { allow.tap() }
     }
+    XCTAssertTrue(app.staticTexts["count-seconds"].waitForExistence(timeout: 5))
+    func capture(_ name: String) {
+      let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+      shot.name = name
+      shot.lifetime = .keepAlways
+      add(shot)
+    }
+    capture("Started")
+    XCUIDevice.shared.press(.home)
+    sleep(3)
+    capture("Island")
+    let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.16, dy: 0.001))
+    let bottom = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.16, dy: 0.85))
+    top.press(forDuration: 0.08, thenDragTo: bottom)
+    sleep(5)
+    capture("Midpoint")
+    sleep(6)
+    capture("LastAlert")
+    XCUIDevice.shared.press(.home)
+    sleep(8)
+    capture("Midnight")
+    app.activate()
+    XCTAssertTrue(app.staticTexts["phase-campanadas"].waitForExistence(timeout: 6))
+    XCUIDevice.shared.press(.home)
+    sleep(43)
+    app.activate()
+    XCTAssertTrue(app.staticTexts["phase-feliz"].waitForExistence(timeout: 6))
+    XCTAssertTrue(app.buttons["share-greeting"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.buttons["new-year-tip"].waitForExistence(timeout: 10))
+    app.buttons["end-test"].tap()
+    XCTAssertTrue(request.waitForExistence(timeout: 5))
   }
-#endif
+}

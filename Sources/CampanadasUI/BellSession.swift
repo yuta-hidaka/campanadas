@@ -20,13 +20,32 @@
     private var lastCount = -1
     private let center = UNUserNotificationCenter.current()
     private let reminderID = "campanadas.reminder"
-    private let completionID = "campanadas.finished"
+    @Published private(set) var scheduling = false
+    private let previewID = "campanadas.preview."
+    private var previewIDs: [String] { ReminderStage.allCases.map { previewID + $0.rawValue } }
+    private var annualIDs: [String] {
+      ReminderStage.allCases.map { reminderID + "." + $0.rawValue }
+    }
 
     func restore() async {
-      reminder = await center.pendingNotificationRequests().contains { $0.identifier == reminderID }
-      for old in Activity<BellAttributes>.activities where old.id != live?.id {
+      let pending = await center.pendingNotificationRequests()
+      reminder = pending.contains { annualIDs.contains($0.identifier) }
+      if pending.contains(where: { $0.identifier == reminderID }) {
+        center.removePendingNotificationRequests(withIdentifiers: [reminderID])
+        if !reminder { await toggleReminder(test: false) }
+      }
+      if liveID == nil {
+        liveID =
+          Activity<BellAttributes>.activities.first {
+            $0.attributes.midnight > Date() && $0.activityState == .active
+              && !$0.attributes.practice
+          }?.id
+      }
+      for old in Activity<BellAttributes>.activities where old.id != liveID {
+        if #available(iOS 26, *), old.activityState == .pending && reminder { continue }
         await old.end(nil, dismissalPolicy: .immediate)
       }
+      if reminder { await scheduleEvening() }
       guard run == nil, let date = UserDefaults.standard.object(forKey: "crossingStart") as? Date
       else { return }
       let crossing = Crossing(
@@ -40,42 +59,142 @@
     }
 
     func toggleReminder(test: Bool) async {
-      reminder = await center.pendingNotificationRequests().contains { $0.identifier == reminderID }
-      if reminder {
-        center.removePendingNotificationRequests(withIdentifiers: [reminderID])
+      guard !scheduling, run == nil else { return }
+      scheduling = true
+      defer { scheduling = false }
+      if reminder && !test {
+        center.removePendingNotificationRequests(withIdentifiers: annualIDs)
         reminder = false
+        if #available(iOS 26, *) {
+          for activity in Activity<BellAttributes>.activities
+          where activity.activityState == .pending {
+            await activity.end(nil, dismissalPolicy: .immediate)
+          }
+        }
+        message = ""
         return
       }
+      let ids = test ? previewIDs : annualIDs
       do {
         guard try await center.requestAuthorization(options: [.alert, .sound]) else {
           message = localized("allow")
           return
         }
+        guard run == nil else { return }
+        let startDate = Date()
+        for (stage, id) in zip(ReminderStage.allCases, ids) {
+          let content = UNMutableNotificationContent()
+          content.title = test ? "Las Campanadas · " + localized("practice") : "Las Campanadas"
+          content.body = localized("alert." + stage.rawValue)
+          if stage != .midnight { content.sound = .default }
+          let trigger: UNNotificationTrigger
+          if test {
+            let delay = startDate.addingTimeInterval(Double(stage.previewSecond))
+              .timeIntervalSinceNow
+            trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, delay), repeats: false)
+          } else {
+            trigger = UNCalendarNotificationTrigger(dateMatching: stage.components, repeats: true)
+          }
+          try await center.add(
+            UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+        if test {
+          start(Crossing(midnight: startDate.addingTimeInterval(25), practice: true))
+          if message.isEmpty { message = localized("scheduled") }
+        } else {
+          reminder = true
+          message = localized("enabled")
+          await scheduleEvening()
+        }
+      } catch {
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        message = error.localizedDescription
+      }
+    }
+
+    // The system alert that starts the scheduled activity replaces the 18:00 notification.
+    private func scheduleEvening() async {
+      guard #available(iOS 26, *), reminder, run == nil,
+        UIApplication.shared.applicationState == .active,
+        let midnight = CivilCalendar.gregorian().dateInterval(of: .year, for: Date())?.end
+      else { return }
+      let start = midnight.addingTimeInterval(-21600)
+      guard start > Date() else { return }
+      let id = reminderID + "." + ReminderStage.evening.rawValue
+      for activity in Activity<BellAttributes>.activities where activity.activityState == .pending {
+        if activity.attributes.midnight == midnight {
+          center.removePendingNotificationRequests(withIdentifiers: [id])
+          return
+        }
+        await activity.end(nil, dismissalPolicy: .immediate)
+      }
+      let body = localized("alert.evening")
+      do {
+        _ = try Activity<BellAttributes>.request(
+          attributes: BellAttributes(Crossing(midnight: midnight, practice: false)),
+          content: ActivityContent(state: .init(grapes: 12), staleDate: midnight),
+          pushType: nil, style: .standard,
+          alertConfiguration: AlertConfiguration(
+            title: "Las Campanadas", body: "\(body)", sound: .default),
+          start: start)
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+      } catch {
         let content = UNMutableNotificationContent()
         content.title = "Las Campanadas"
-        content.body =
-          test
-          ? localized("preview")
-          : localized("ready")
+        content.body = body
         content.sound = .default
-        let trigger: UNNotificationTrigger
-        if test {
-          trigger = UNTimeIntervalNotificationTrigger(timeInterval: 8, repeats: false)
-        } else {
-          trigger = UNCalendarNotificationTrigger(
-            dateMatching: DateComponents(
-              calendar: CivilCalendar.gregorian(), month: 12, day: 31, hour: 23, minute: 58),
-            repeats: true)
-        }
-        try await center.add(
-          UNNotificationRequest(identifier: reminderID, content: content, trigger: trigger))
-        reminder = true
-        message = test ? localized("scheduled") : localized("remind")
+        let trigger = UNCalendarNotificationTrigger(
+          dateMatching: ReminderStage.evening.components, repeats: true)
+        do {
+          try await center.add(
+            UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        } catch { message = error.localizedDescription }
+      }
+    }
+
+    func showCountdown(at now: Date) {
+      guard run == nil, UIApplication.shared.applicationState == .active else { return }
+      let face = ClockFace(date: now)
+      guard face.month == 12, face.day == 31, face.hour >= 18,
+        let midnight = CivilCalendar.gregorian().dateInterval(of: .year, for: now)?.end
+      else { return }
+      showLive(Crossing(midnight: midnight, practice: false))
+    }
+
+    private func showLive(_ crossing: Crossing) {
+      if let existing = Activity<BellAttributes>.activities.first(where: {
+        $0.activityState == .active && $0.attributes.practice == crossing.practice
+          && abs($0.attributes.midnight.timeIntervalSince(crossing.midnight)) < 1
+      }) {
+        liveID = existing.id
+        return
+      }
+      if let current = live {
+        Task { await current.end(nil, dismissalPolicy: .immediate) }
+      }
+      guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+        message = localized("allowLive")
+        return
+      }
+      do {
+        liveID = try Activity.request(
+          attributes: BellAttributes(crossing),
+          content: ActivityContent(
+            state: .init(grapes: crossing.grapes(at: Date())),
+            staleDate: crossing.midnight), pushType: nil
+        ).id
       } catch { message = error.localizedDescription }
     }
 
     func becameActive() async {
-      reminder = await center.pendingNotificationRequests().contains { $0.identifier == reminderID }
+      #if DEBUG
+        if run?.practice == true {
+          let delivered = await center.deliveredNotifications().map { $0.request.identifier }.filter
+          { previewIDs.contains($0) }
+          print("Rehearsal deliveries", delivered.sorted())
+        }
+      #endif
+      if reminder && !scheduling && run == nil { await scheduleEvening() }
       guard let run, !finished else { return }
       let elapsed = Date().timeIntervalSince(run.start)
       guard elapsed >= 0, let player else { return }
@@ -117,15 +236,7 @@
         UserDefaults.standard.set(crossing.start, forKey: "crossingStart")
         UserDefaults.standard.set(crossing.practice, forKey: "practice")
         let end = crossing.start.addingTimeInterval(audio.duration)
-        if ActivityAuthorizationInfo().areActivitiesEnabled {
-          do {
-            liveID = try Activity.request(
-              attributes: BellAttributes(crossing),
-              content: ActivityContent(
-                state: .init(grapes: crossing.grapes(at: Date())), staleDate: end), pushType: nil
-            ).id
-          } catch { message = error.localizedDescription }
-        }
+        showLive(crossing)
         refresh = Task { [weak self] in
           while !Task.isCancelled {
             let count = crossing.grapes(at: Date())
@@ -135,16 +246,6 @@
             }
             try? await Task.sleep(for: .milliseconds(250))
           }
-        }
-        if reminder && !crossing.practice {
-          let content = UNMutableNotificationContent()
-          content.title = localized("happy")
-          content.body = localized("done")
-          let trigger = UNTimeIntervalNotificationTrigger(
-            timeInterval: max(1, end.timeIntervalSinceNow), repeats: false)
-          center.add(
-            UNNotificationRequest(identifier: completionID, content: content, trigger: trigger),
-            withCompletionHandler: nil)
         }
       } catch {
         stop()
@@ -190,7 +291,9 @@
 
     func stop() {
       releaseAudio()
-      center.removePendingNotificationRequests(withIdentifiers: [completionID])
+      center.removePendingNotificationRequests(withIdentifiers: previewIDs)
+      center.removeDeliveredNotifications(withIdentifiers: previewIDs)
+      message = ""
       if let id = liveID {
         Task {
           await Activity<BellAttributes>.activities.first(where: { $0.id == id })?.end(
