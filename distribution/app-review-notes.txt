@@ -9,4 +9,7 @@ REVIEW STEPS — verify these against the final Release build before pasting int
 4. The two consumable product IDs are com.yuta322.campanadas.tip.newyear and com.yuta322.campanadas.tip.newyear.large. The four choices are quantities 1 of the small product and 1, 2 and 6 of the large product. StoreKit supplies the localized prices; no subscription or external payment is used. A tip does not unlock anything.
 5. The 24-hour celebration is shown on January 1 local time. The rehearsal is intentionally accessible year-round so review does not depend on the calendar date.
 
-Support and privacy: https://campanadas.netlify.app/support/ and https://campanadas.netlify.app/privacy/.
+Support: https://campanadas.netlify.app/support/
+Privacy policy: https://campanadas.netlify.app/privacy/
+Terms of service: https://campanadas.netlify.app/terms/
+The three pages are available in English, Spanish and Japanese. Before submission, confirm the corresponding links are reachable from the final app.
