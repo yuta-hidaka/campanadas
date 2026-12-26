@@ -26,3 +26,7 @@ Use the final native UI, never the HTML mock or old UI. iPhone 17 Pro / iPhone 1
 ## Review and expedited review
 
 After confirming production rehearsal reaches celebration/support/share on any date, paste final corrected app-review-notes.txt. Attach first consumables to the same app-version submission (only if first of that type). Ensure the sandbox can load and buy both products with no real charge. Submit the valid app/build and required IAPs. For the genuine New Year event, request expedited review only once the submission has been sent to App Review; expedited-review-request.txt is the draft. Automatic release upon approval is recommended due to the narrow seasonal window, subject to the owner's release instructions and actual acceptance.
+
+## Verified signing preflight (2026-12-26 22:19 JST)
+
+On Mac mini, Xcode 27.3 successfully archived the pre-design baseline and exported a local App Store Connect IPA. The resulting IPA was inspected: bundle ID com.yuta322.campanadas, version 3.0.0, build 300. This demonstrates that distribution signing and export work for the existing app and team. The baseline IPA and archive were deliberately removed after verification; never upload them. Logs remain in .build/signing-preflight-20261226. Final archive must be made from the accepted design revision and actual ASC-verified unused build number. No external submission or pricing change was performed.
