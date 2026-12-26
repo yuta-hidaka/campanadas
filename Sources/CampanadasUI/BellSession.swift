@@ -48,15 +48,15 @@
       }
       do {
         guard try await center.requestAuthorization(options: [.alert, .sound]) else {
-          message = "通知を許可してください / Activa las notificaciones"
+          message = localized("allow")
           return
         }
         let content = UNMutableNotificationContent()
         content.title = "Las Campanadas"
         content.body =
           test
-          ? "通知テストです。タップして年越しを始めましょう。"
-          : "¡Prepara las uvas! Abre la app para escuchar las campanadas."
+          ? localized("preview")
+          : localized("ready")
         content.sound = .default
         let trigger: UNNotificationTrigger
         if test {
@@ -70,7 +70,7 @@
         try await center.add(
           UNNotificationRequest(identifier: reminderID, content: content, trigger: trigger))
         reminder = true
-        message = test ? "8秒後に通知します。ホーム画面に戻ってください。" : "31 dic · 23:58"
+        message = test ? localized("scheduled") : localized("remind")
       } catch { message = error.localizedDescription }
     }
 
@@ -138,8 +138,8 @@
         }
         if reminder && !crossing.practice {
           let content = UNMutableNotificationContent()
-          content.title = "¡Feliz Año Nuevo!"
-          content.body = "¡Han sonado las doce campanadas!"
+          content.title = localized("happy")
+          content.body = localized("done")
           let trigger = UNTimeIntervalNotificationTrigger(
             timeInterval: max(1, end.timeIntervalSinceNow), repeats: false)
           center.add(
@@ -160,7 +160,7 @@
           self.complete()
         } else {
           self.stop()
-          self.message = "Error de audio"
+          self.message = localized("audioError")
         }
       }
     }

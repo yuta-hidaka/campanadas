@@ -18,6 +18,7 @@ targets:
     info:
       path: iOS/LasCampanadas.plist
       properties:
+        CFBundleLocalizations: [en, es, ja]
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         UIBackgroundModes: [audio]
@@ -68,6 +69,7 @@ targets:
     info:
       path: iOS/CampanadasTest.plist
       properties:
+        CFBundleLocalizations: [en, es, ja]
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         UIBackgroundModes: [audio]
@@ -111,6 +113,7 @@ targets:
     info:
       path: iOS/LasCampanadasLive.plist
       properties:
+        CFBundleLocalizations: [en, es, ja]
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleDisplayName: Las Campanadas
@@ -134,6 +137,7 @@ targets:
     info:
       path: iOS/CampanadasTestLive.plist
       properties:
+        CFBundleLocalizations: [en, es, ja]
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleDisplayName: Las Campanadas

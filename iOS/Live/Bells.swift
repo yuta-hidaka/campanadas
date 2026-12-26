@@ -10,9 +10,12 @@ import WidgetKit
         Image(systemName: context.state.grapes == 0 ? "party.popper.fill" : "bell.fill")
           .font(.title).foregroundStyle(.yellow)
         VStack(alignment: .leading) {
-          Text(context.attributes.practice ? "Las Campanadas · TEST" : "Las Campanadas").font(
+          Text(
+            context.attributes.practice
+              ? "Las Campanadas · " + localized("practice") : "Las Campanadas"
+          ).font(
             .caption)
-          Text(context.state.grapes == 0 ? "¡Feliz Año Nuevo!" : "\(context.state.grapes) uvas")
+          Text(status(context.state.grapes))
             .font(.headline)
           ProgressView(value: Double(12 - context.state.grapes), total: 12).tint(.yellow)
         }
@@ -27,8 +30,7 @@ import WidgetKit
         DynamicIslandExpandedRegion(.trailing) { countdown(context) }
         DynamicIslandExpandedRegion(.bottom) {
           Text(
-            context.state.grapes == 0
-              ? "¡Feliz Año Nuevo!" : "Las Campanadas · \(context.state.grapes) uvas")
+            status(context.state.grapes))
         }
       } compactLeading: {
         Image(systemName: "bell.fill").foregroundStyle(.yellow)
@@ -38,6 +40,10 @@ import WidgetKit
         Image(systemName: "bell.fill")
       }
     }
+  }
+  private func status(_ count: Int) -> String {
+    if count == 0 { return localized("happy") }
+    return count == 1 ? localized("one") : String(format: localized("grapes"), count)
   }
   @ViewBuilder func countdown(_ context: ActivityViewContext<BellAttributes>) -> some View {
     if context.state.grapes == 0 {

@@ -24,64 +24,75 @@
         let now = timeline.date
         let face = ClockFace(date: now)
         ScrollView {
-          VStack(spacing: 18) {
+          VStack(spacing: 13) {
             if let run = session.run {
+              let simulatedMidnight =
+                CivilCalendar.gregorian().dateInterval(of: .year, for: run.start)?.end
+                ?? run.midnight
               let display =
                 run.practice
-                ? CivilCalendar.date(2027, 1, 1, 0, 0, 0, calendar: CivilCalendar.gregorian())
+                ? simulatedMidnight
                   .addingTimeInterval(now.timeIntervalSince(run.midnight)) : now
               let stage = run.phase(at: now)
-              Text(title(stage)).font(.title2.bold())
+              Text(title(stage)).font(.title2.bold()).accessibilityIdentifier(
+                "phase-" + String(describing: stage))
               if stage == .feliz {
                 Image(systemName: "party.popper.fill").font(.system(size: 58)).foregroundStyle(
                   .green)
-              } else {
+              } else if now >= run.midnight {
                 Text("\(run.grapes(at:now))").font(
                   .system(size: 62, weight: .bold, design: .rounded))
               }
               ClockDial(face: ClockFace(date: display))
+              if now < run.midnight {
+                CountdownView(
+                  time: NewYearCountdown(
+                    now: display, target: run.practice ? simulatedMidnight : run.midnight))
+              }
               if session.finished && (storeTest || (!run.practice && face.isNewYearsDay)) {
                 TipButton(purchase: tip, showUnavailable: storeTest)
               }
               if run.practice {
-                Text(test ? "StoreKit テスト・課金なし" : "TEST").font(.caption)
-                Button(test ? "最初に戻る" : "Finalizar prueba") { session.stop() }.buttonStyle(
-                  .bordered)
+                Text(test ? localized("noCharge") : localized("practice")).font(.caption)
+                Button(localized("stop")) { session.stop() }.accessibilityIdentifier("end-test")
+                  .buttonStyle(
+                    .bordered)
               }
             } else {
               Text("Las Campanadas").font(.largeTitle.bold())
               ClockDial(face: face)
+              CountdownView(time: NewYearCountdown(now: now))
               Button {
                 session.start(Crossing(midnight: Date().addingTimeInterval(25), practice: true))
               } label: {
                 Label(
-                  test ? "TEST · 年越しを始める" : "TEST · Probar campanadas", systemImage: "play.fill")
+                  localized("start"), systemImage: "play.fill")
               }
               .accessibilityIdentifier("start-rehearsal")
               .buttonStyle(.borderedProminent).controlSize(.large)
-              Text(test ? "約72秒 · 開始後は画面をロックできます" : "72 s · Puedes bloquear la pantalla").font(
+              Text(localized("hint")).font(
                 .footnote)
               Button {
                 Task { await session.toggleReminder(test: test) }
               } label: {
                 Label(
                   session.reminder
-                    ? (test ? "通知を取り消す" : "Quitar aviso")
-                    : (test ? "通知テスト · 8秒後" : "Avisarme el 31 dic a las 23:58"), systemImage: "bell"
+                    ? localized("cancelAlert")
+                    : (test ? localized("testAlert") : localized("remind")), systemImage: "bell"
                 )
               }.buttonStyle(.bordered)
               if test {
-                Button("Appleの購入画面をテスト") { showTipTest.toggle() }.accessibilityIdentifier(
+                Button(localized("store")) { showTipTest.toggle() }.accessibilityIdentifier(
                   "test-store")
                 if showTipTest { TipButton(purchase: tip, showUnavailable: true) }
               } else if face.isNewYearsDay && (face.hour > 0 || face.minute > 0) {
-                Text(ChimeCopy.feliz)
+                Text(localized("happy"))
                 TipButton(purchase: tip)
               }
             }
             if !session.message.isEmpty { Text(session.message).font(.footnote) }
           }
-          .frame(maxWidth: .infinity).padding(.vertical, 28)
+          .frame(maxWidth: .infinity).padding(.vertical, 18)
         }
         .onChange(of: Int(now.timeIntervalSince1970), initial: true) { _, _ in
           if test { return }
@@ -123,10 +134,10 @@
 
     private func title(_ phase: ChimeState.Phase) -> String {
       switch phase {
-      case .prepare: ChimeCopy.prepare
-      case .cuartos: ChimeCopy.cuartos
-      case .campanadas: ChimeCopy.campanadas
-      case .feliz: ChimeCopy.feliz
+      case .prepare: localized("prepare")
+      case .cuartos: localized("cuartos")
+      case .campanadas: localized("bells")
+      case .feliz: localized("happy")
       }
     }
   }

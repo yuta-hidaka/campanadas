@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Campanadas",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v14),
         .iOS(.v17),
@@ -14,7 +15,7 @@ let package = Package(
         .executable(name: "CampanadasCoreCheck", targets: ["CampanadasCoreCheck"]),
     ],
     targets: [
-        .target(name: "CampanadasCore"),
+        .target(name: "CampanadasCore", resources: [.process("Resources")]),
         .target(
             name: "CampanadasUI",
             dependencies: ["CampanadasCore"],
