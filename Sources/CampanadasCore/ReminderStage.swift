@@ -21,9 +21,9 @@ public enum ReminderStage: String, CaseIterable, Sendable {
 
   public var previewSecond: Int {
     switch self {
-    case .shop: 4
-    case .evening: 8
-    case .hour: 12
+    case .shop: 7
+    case .evening: 10
+    case .hour: 13
     case .ten: 16
     case .two: 20
     case .midnight: 25

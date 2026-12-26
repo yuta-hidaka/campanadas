@@ -23,7 +23,7 @@ The optional production tip appears on January 1 after the finale, or from
 - PhoneRehearsal builds CampanadasTest separately. Tap TEST and go Home
   during the bells. Return during the finale and again after playback.
   Tap Test alerts and Live Activity, then go Home or lock the phone.
-  The six sample alerts fire at 4, 8, 12, 16, 20 and 25 seconds.
+  The six sample alerts fire at 7, 10, 13, 16, 20 and 25 seconds.
   Focus settings may silence them. End test cancels outstanding samples.
 - The Apple purchase screen test uses the local Tips.storekit fixture with
   the development build. Its price has no effect on App Store pricing.
