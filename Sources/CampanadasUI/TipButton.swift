@@ -23,6 +23,7 @@ struct TipButton: View {
             selection = SupportSelection(products: products, testing: showUnavailable)
           } label: {
             Label(localized("tip"), systemImage: "heart")
+              .foregroundStyle(.white)
           }
           .buttonStyle(.borderedProminent)
           .accessibilityIdentifier("new-year-tip")

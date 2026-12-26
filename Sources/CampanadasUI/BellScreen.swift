@@ -26,7 +26,18 @@
         let face = ClockFace(date: now)
         ScrollView {
           VStack(spacing: 13) {
-            if let run = session.run {
+            if (test && showTipTest)
+              || (storeTest && session.finished && session.run?.practice == true)
+            {
+              let next = CivilCalendar.gregorian().dateInterval(of: .year, for: now)?.end ?? now
+              celebration(next)
+              Button(localized("stop")) {
+                showTipTest = false
+                if session.run != nil { session.stop() }
+              }.accessibilityIdentifier("end-test")
+            } else if !test && face.isNewYearsDay && (session.run == nil || session.finished) {
+              celebration(now, offerSupport: session.finished || face.afterNewYearFinale)
+            } else if let run = session.run {
               let simulatedMidnight =
                 CivilCalendar.gregorian().dateInterval(of: .year, for: run.start)?.end
                 ?? run.midnight
@@ -35,6 +46,9 @@
                 ? simulatedMidnight
                   .addingTimeInterval(now.timeIntervalSince(run.midnight)) : now
               let stage = run.phase(at: now)
+              if now >= run.midnight && stage != .feliz {
+                Text(localized("happy")).font(.title2.bold())
+              }
               Text(title(stage)).font(.title2.bold()).accessibilityIdentifier(
                 "phase-" + String(describing: stage))
               if stage == .feliz {
@@ -49,10 +63,6 @@
                 CountdownView(
                   time: NewYearCountdown(
                     now: display, target: run.practice ? simulatedMidnight : run.midnight))
-              }
-              if session.finished && (storeTest || (!run.practice && face.isNewYearsDay)) {
-                greeting(run.practice ? simulatedMidnight : run.midnight)
-                TipButton(purchase: tip, showUnavailable: storeTest, selection: $selection)
               }
               if run.practice {
                 Text(test ? localized("noCharge") : localized("practice")).font(.caption)
@@ -87,14 +97,6 @@
               if test {
                 Button(localized("store")) { showTipTest.toggle() }.accessibilityIdentifier(
                   "test-store")
-                if showTipTest {
-                  greeting(CivilCalendar.gregorian().dateInterval(of: .year, for: now)?.end ?? now)
-                  TipButton(purchase: tip, showUnavailable: true, selection: $selection)
-                }
-              } else if face.isNewYearsDay && (face.hour > 0 || face.minute > 0) {
-                Text(localized("happy"))
-                greeting(now)
-                TipButton(purchase: tip, selection: $selection)
               }
             }
             if !session.message.isEmpty { Text(session.message).font(.footnote) }
@@ -103,6 +105,7 @@
         }
         .onChange(of: Int(now.timeIntervalSince1970), initial: true) { _, _ in
           if test { return }
+          if !face.isNewYearsDay && !storeTest && tip.canBuy { selection = nil }
           if face.second % 10 == 0 || face.second == 36 { session.showCountdown(at: now) }
           let keepAwake = face.month == 12 && face.day == 31 && face.hour == 23 && face.minute >= 55
           if UIApplication.shared.isIdleTimerDisabled != keepAwake {
@@ -151,6 +154,23 @@
           }
         }
       }
+    }
+
+    @ViewBuilder
+    private func celebration(_ date: Date, offerSupport: Bool = true) -> some View {
+      let year = CivilCalendar.gregorian().component(.year, from: date)
+      VStack(spacing: 20) {
+        Image(systemName: "party.popper.fill")
+          .font(.system(size: 58)).foregroundStyle(.green).accessibilityHidden(true)
+        Text(String(year)).font(.system(size: 64, weight: .bold, design: .rounded))
+          .accessibilityIdentifier("celebration-year")
+        Text(localized("happy")).font(.title.bold()).multilineTextAlignment(.center)
+          .accessibilityIdentifier("phase-feliz")
+        if offerSupport {
+          TipButton(purchase: tip, showUnavailable: storeTest, selection: $selection)
+          greeting(date)
+        }
+      }.padding(.horizontal).padding(.vertical, 36)
     }
 
     private func greeting(_ date: Date) -> some View {

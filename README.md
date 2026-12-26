@@ -15,8 +15,8 @@ evening notification if accepted. A reminder cannot launch
 audio on its own. Once playback begins, the continuous recording can play
 while locked. A Live Activity shows the countdown and remaining grapes when
 enabled. Force quitting stops playback. TEST uses a separate 72-second run.
-The optional production tip appears on January 1 after the finale, or from
-00:01 for a new launch. No feature requires payment.
+The celebration replaces the countdown throughout January 1 in local time.
+Support and sharing appear after playback or from 00:00:47 on a fresh launch. No feature requires payment.
 
 ## Verification
 

@@ -143,6 +143,11 @@ public struct ChimeEngine: Sendable {
 extension ClockFace {
   public var isNewYearsDay: Bool { month == 1 && day == 1 }
 
+  // A fresh launch must not offer a tip during the recorded finale.
+  public var afterNewYearFinale: Bool {
+    isNewYearsDay && (hour > 0 || minute > 0 || second >= 47)
+  }
+
   public var liveOffset: Int? {
     if month == 12 && day == 31 && hour == 23 && minute == 59 && second >= 36 {
       return second - 60

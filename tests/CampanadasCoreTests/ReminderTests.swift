@@ -16,3 +16,15 @@ import Testing
     #expect(dates == [-108000, -21600, -3600, -600, -120, 0])
   }
 }
+
+@Test func celebrationDay() {
+  for zone in ["Asia/Tokyo", "Europe/Madrid", "America/New_York"] {
+    let cal = CivilCalendar.gregorian(timeZone: TimeZone(identifier: zone)!)
+    let start = CivilCalendar.date(2027, 1, 1, 0, 0, 0, calendar: cal)
+    for offset in [-1, 0, 34, 35, 46, 47, 60, 43200, 86399, 86400] {
+      let face = ClockFace(date: start.addingTimeInterval(Double(offset)), calendar: cal)
+      #expect(face.isNewYearsDay == (0..<86400).contains(offset))
+      #expect(face.afterNewYearFinale == (47..<86400).contains(offset))
+    }
+  }
+}

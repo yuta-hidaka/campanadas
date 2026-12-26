@@ -67,6 +67,29 @@ final class PhoneRehearsalTests: XCTestCase {
   }
 
   @MainActor
+  func testCelebrationDay() throws {
+    try configureTestStore()
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-AppleLanguages", "(ja)"]
+    app.launch()
+    app.buttons["test-store"].tap()
+    XCTAssertTrue(app.staticTexts["celebration-year"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["new-year-tip"].waitForExistence(timeout: 8))
+    XCTAssertTrue(app.buttons["share-greeting"].exists)
+    XCTAssertFalse(app.staticTexts["count-seconds"].exists)
+    XCUIDevice.shared.press(.home)
+    app.activate()
+    XCTAssertTrue(app.staticTexts["phase-feliz"].waitForExistence(timeout: 5))
+    let shot = XCTAttachment(screenshot: app.screenshot())
+    shot.name = "Celebration"
+    shot.lifetime = .keepAlways
+    add(shot)
+    app.buttons["end-test"].tap()
+    XCTAssertTrue(app.buttons["start-rehearsal"].waitForExistence(timeout: 5))
+  }
+
+  @MainActor
   func testStandalone() {
     let app = XCUIApplication()
     app.launch()
