@@ -58,3 +58,8 @@ public struct ClockFace: Equatable, Sendable {
         String(format: "%02d  %02d  %02d", hour, minute, second)
     }
 }
+
+extension ClockFace {
+  public var longHand: Double { Double(minute) * 6 + secondAngle / 60 }
+  public var shortHand: Double { Double(hour % 12) * 30 + longHand / 12 }
+}

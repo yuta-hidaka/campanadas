@@ -4,6 +4,8 @@ import SwiftUI
 struct TipButton: View {
   @ObservedObject var purchase: TipPurchase
   @State private var product: Product?
+  var showUnavailable = false
+  @State private var loaded = false
 
   var body: some View {
     VStack(spacing: 8) {
@@ -25,6 +27,8 @@ struct TipButton: View {
           .tint(Color(red: 0.23, green: 0.39, blue: 0.16))
           .accessibilityIdentifier("new-year-tip")
           Text("Opcional · Pago único").font(.caption)
+        } else if loaded && showUnavailable {
+          Button("商品を再取得") { Task { await load() } }
         }
       }
     }
@@ -34,6 +38,9 @@ struct TipButton: View {
 
   private func load() async {
     guard purchase.canBuy else { return }
-    product = try? await Product.products(for: [NewYearTip.id]).first
+    do { product = try await Product.products(for: [NewYearTip.id]).first } catch {
+      print("Product error", error)
+    }
+    loaded = true
   }
 }

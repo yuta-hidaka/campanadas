@@ -31,3 +31,12 @@ struct ClockFaceTests {
         #expect(face.hourOnDial == 11)
     }
 }
+
+@Test func analogHands() {
+    let midnight = ClockFace(month:1,day:1,hour:0,minute:0,second:0)
+    #expect(midnight.longHand == 0 && midnight.shortHand == 0 && midnight.secondAngle == 0)
+    let time = ClockFace(month:12,day:31,hour:15,minute:30,second:30)
+    #expect(time.longHand == 183)
+    #expect(time.shortHand == 105.25)
+    #expect(time.secondAngle == 180)
+}
