@@ -5,8 +5,8 @@ import ConfettiCannon from "react-native-confetti-cannon";
 import {
   AdEventType,
   InterstitialAd,
-  TestIds,
 } from "react-native-google-mobile-ads";
+import { interstitialUnit, nonPersonalized, useAdsReady } from "../modules/adsRuntime";
 import { Button } from "react-native-paper";
 import { RFValue } from "react-native-responsive-fontsize";
 import NewClock from "./Clock";
@@ -14,18 +14,11 @@ import NewClock from "./Clock";
 const isIos = Platform.OS === "ios";
 const GRAPE = 12;
 
-const interstitial = __DEV__
-  ? TestIds.INTERSTITIAL
-  : Platform.select({
-      ios: "ca-app-pub-8220669417943263/7232574839",
-      android: "ca-app-pub-8220669417943263/9947750974",
-    }) ?? "";
-
-const interstitialAd = InterstitialAd.createForAdRequest(interstitial, {
-  requestNonPersonalizedAdsOnly: true,
-});
+const interstitialAd = interstitialUnit
+  ? InterstitialAd.createForAdRequest(interstitialUnit, nonPersonalized) : undefined;
 
 export default function Count() {
+  const adsReady = useAdsReady();
   const text = "Prepararos para comer las uvas !!!";
   const Cuartos = "Los Cuartos  !!!";
   const Campanadas = "Las Campanadas  !!!";
@@ -112,7 +105,9 @@ export default function Count() {
         setGrape(0);
         if (canon) canon.start();
         setTimeout(() => {
-          interstitialAd.show();
+          if (adsReady && interstitialAd?.loaded) {
+            void interstitialAd.show().catch((error) => console.warn("[AdMob] Interstitial show failed", error));
+          }
           canon.stop();
           setGrape(GRAPE);
         }, 5000);
@@ -135,18 +130,16 @@ export default function Count() {
   };
 
   useEffect(() => {
-    const unsubscribe = interstitialAd.addAdEventsListener(({ type }) => {
-      switch (type) {
-        case AdEventType.CLOSED:
-          interstitialAd.load();
-          break;
-        default:
-          break;
-      }
+    if (!adsReady || !interstitialAd) return;
+    const ad = interstitialAd;
+    const unsubscribe = ad.addAdEventsListener(({ type, payload }) => {
+      if (type === AdEventType.CLOSED) ad.load();
+      if (type === AdEventType.LOADED) console.info("[AdMob] Interstitial loaded");
+      if (type === AdEventType.ERROR) console.warn("[AdMob] Interstitial load failed", payload);
     });
-    interstitialAd.load();
+    ad.load();
     return unsubscribe;
-  }, []);
+  }, [adsReady]);
 
   useEffect(() => {
     return CuartosSound ? () => CuartosSound.unloadAsync() : undefined;

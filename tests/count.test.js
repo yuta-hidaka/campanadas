@@ -6,7 +6,7 @@ const end = source.indexOf("  useEffect(() => {", start);
 if (start < 0 || end < 0)
   throw new Error("Count callback source was not found");
 const transpiler = new Bun.Transpiler({ loader: "ts" });
-const createCallback = new Function("useState", "Audio", "require", "interstitialAd", "setTimeout", "GRAPE", transpiler.transformSync(`${source.slice(start, end)}
+const createCallback = new Function("useState", "Audio", "require", "interstitialAd", "setTimeout", "GRAPE", "adsReady", transpiler.transformSync(`${source.slice(start, end)}
 return onChange;`));
 function screen(isTest = false) {
   const state = [];
@@ -45,10 +45,10 @@ function screen(isTest = false) {
     },
     async tick(now) {
       cursor = 0;
-      const onChange = createCallback(useState, Audio, (asset) => asset.split("/").pop(), { show: () => events.push("ad:show") }, (callback, delay) => {
+      const onChange = createCallback(useState, Audio, (asset) => asset.split("/").pop(), { loaded: true, show: async () => { events.push("ad:show"); } }, (callback, delay) => {
         events.push(`timer:${delay}`);
         timers.push(callback);
-      }, 12);
+      }, 12, true);
       onChange(now);
       await Promise.resolve();
     }
