@@ -21,6 +21,7 @@ struct TipButton: View {
             Label("Propina al desarrollador · \(product.displayPrice)", systemImage: "heart")
           }
           .buttonStyle(.borderedProminent)
+          .foregroundStyle(.white)
           .tint(Color(red: 0.23, green: 0.39, blue: 0.16))
           .accessibilityIdentifier("new-year-tip")
           Text("Opcional · Pago único").font(.caption)
