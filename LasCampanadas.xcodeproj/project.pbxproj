@@ -7,15 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0092B5D1580F0E6A40290403 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B94B5280241C1683EBA9755 /* Assets.xcassets */; };
 		128C10A69A42274661BBF745 /* TipStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF126E2911D56B290B67C0A /* TipStoreTests.swift */; };
 		2058385234BF55421308E469 /* CampanadasUI in Frameworks */ = {isa = PBXBuildFile; productRef = 45A1959F5B8B262745C8E9FD /* CampanadasUI */; };
+		876CF589FB5CAAE25BD5530B /* PhoneRehearsalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */; };
 		8C268A237C0A18C2CBB8CCB8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B94B5280241C1683EBA9755 /* Assets.xcassets */; };
 		9EC9A813D7F9304562D5C0B4 /* CampanadasMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8268118F8D24741F19FE82AA /* CampanadasMain.swift */; };
 		AEB40C780EB0828750B45EC6 /* CampanadasUI in Frameworks */ = {isa = PBXBuildFile; productRef = A0B0A49FBE5992403BEE5A55 /* CampanadasUI */; };
+		CA02F2C578E4B876F421E1D1 /* CampanadasMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8268118F8D24741F19FE82AA /* CampanadasMain.swift */; };
+		DE1D4A032964CFD3A087B768 /* CampanadasUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8181F0335B5BE2F398865E88 /* CampanadasUI */; };
 		E0507860D54CE3002C196E7A /* Tips.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B3C7C019E67F4380A7303FD3 /* Tips.storekit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		0C0BCA4E968B6841C17B56B1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3CD4DDD3EE6043F0F53BF226 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ED7F07C9A34242916363F210;
+			remoteInfo = CampanadasTest;
+		};
 		F9F0998A9C04D50486DC485A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 3CD4DDD3EE6043F0F53BF226 /* Project object */;
@@ -26,10 +37,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		15E430243B91E5EE1A89977D /* CampanadasTest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CampanadasTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		383B4960895029F495CC5EB0 /* LasCampanadas.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LasCampanadas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRehearsalTests.swift; sourceTree = "<group>"; };
 		7751FD15B9BF13716BC8E2EA /* campanadas-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "campanadas-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		7B94B5280241C1683EBA9755 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8268118F8D24741F19FE82AA /* CampanadasMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampanadasMain.swift; sourceTree = "<group>"; };
+		A1BD279A9AC438245F1A894F /* PhoneRehearsalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhoneRehearsalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3C7C019E67F4380A7303FD3 /* Tips.storekit */ = {isa = PBXFileReference; path = Tips.storekit; sourceTree = "<group>"; };
 		CAF126E2911D56B290B67C0A /* TipStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStoreTests.swift; sourceTree = "<group>"; };
 		D01970E0F4E3EA599FC3F1D9 /* TipStoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +66,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AED6EC62E188AD36A807AA90 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE1D4A032964CFD3A087B768 /* CampanadasUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -66,6 +88,7 @@
 		24C7B95571745FC6578FF0AF /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */,
 				B3C7C019E67F4380A7303FD3 /* Tips.storekit */,
 				CAF126E2911D56B290B67C0A /* TipStoreTests.swift */,
 			);
@@ -95,7 +118,9 @@
 		941770531762C665969D4DBA /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				15E430243B91E5EE1A89977D /* CampanadasTest.app */,
 				383B4960895029F495CC5EB0 /* LasCampanadas.app */,
+				A1BD279A9AC438245F1A894F /* PhoneRehearsalTests.xctest */,
 				D01970E0F4E3EA599FC3F1D9 /* TipStoreTests.xctest */,
 			);
 			name = Products;
@@ -113,6 +138,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		902F8ECDB28BF46F0119224C /* PhoneRehearsalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3480287A3874A1CF1226B6BA /* Build configuration list for PBXNativeTarget "PhoneRehearsalTests" */;
+			buildPhases = (
+				1683DA6A06AAD3B66C0A0138 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4DB4E7EB6BB8A133B7031884 /* PBXTargetDependency */,
+			);
+			name = PhoneRehearsalTests;
+			packageProductDependencies = (
+			);
+			productName = PhoneRehearsalTests;
+			productReference = A1BD279A9AC438245F1A894F /* PhoneRehearsalTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		BAB6984C3183343E5CB62835 /* LasCampanadas */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 91FC41980133C0D25FFCFD09 /* Build configuration list for PBXNativeTarget "LasCampanadas" */;
@@ -154,6 +197,26 @@
 			productReference = D01970E0F4E3EA599FC3F1D9 /* TipStoreTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		ED7F07C9A34242916363F210 /* CampanadasTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F616CA0E515E7B014627406 /* Build configuration list for PBXNativeTarget "CampanadasTest" */;
+			buildPhases = (
+				50550EED7D7E362B0F0242CC /* Sources */,
+				58A99210E5462C5F09C80923 /* Resources */,
+				AED6EC62E188AD36A807AA90 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CampanadasTest;
+			packageProductDependencies = (
+				8181F0335B5BE2F398865E88 /* CampanadasUI */,
+			);
+			productName = CampanadasTest;
+			productReference = 15E430243B91E5EE1A89977D /* CampanadasTest.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -162,6 +225,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					902F8ECDB28BF46F0119224C = {
+						TestTargetID = ED7F07C9A34242916363F210;
+					};
+				};
 			};
 			buildConfigurationList = B4AD25213C2469F84A90B2F6 /* Build configuration list for PBXProject "LasCampanadas" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -180,7 +248,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				ED7F07C9A34242916363F210 /* CampanadasTest */,
 				BAB6984C3183343E5CB62835 /* LasCampanadas */,
+				902F8ECDB28BF46F0119224C /* PhoneRehearsalTests */,
 				CD90D95BA96F3C6F2FAF5EEA /* TipStoreTests */,
 			);
 		};
@@ -203,9 +273,33 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		58A99210E5462C5F09C80923 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0092B5D1580F0E6A40290403 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1683DA6A06AAD3B66C0A0138 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				876CF589FB5CAAE25BD5530B /* PhoneRehearsalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50550EED7D7E362B0F0242CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA02F2C578E4B876F421E1D1 /* CampanadasMain.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5E1BBA47CAA125EB9A28C871 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -225,6 +319,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		4DB4E7EB6BB8A133B7031884 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ED7F07C9A34242916363F210 /* CampanadasTest */;
+			targetProxy = 0C0BCA4E968B6841C17B56B1 /* PBXContainerItemProxy */;
+		};
 		8250065150CB68692B4059AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = BAB6984C3183343E5CB62835 /* LasCampanadas */;
@@ -233,6 +332,28 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		02AC2D13AAAC7967CD4F1BE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.hidaka.campanadas.rehearsal;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		2A01B899E5B2F9C2AB778D66 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -280,6 +401,24 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		45F2C789805C37FC7D1427E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.hidaka.campanadas.rehearsal.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CampanadasTest;
 			};
 			name = Debug;
 		};
@@ -362,6 +501,46 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
+		};
+		52043ABAB8986AA35ECBBA6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.hidaka.campanadas.rehearsal;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A96795F5FB366FE91311126F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.hidaka.campanadas.rehearsal.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CampanadasTest;
+			};
+			name = Release;
 		};
 		BC8A1509AEA3C48B2956047A /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -448,6 +627,24 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		3480287A3874A1CF1226B6BA /* Build configuration list for PBXNativeTarget "PhoneRehearsalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45F2C789805C37FC7D1427E1 /* Debug */,
+				A96795F5FB366FE91311126F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5F616CA0E515E7B014627406 /* Build configuration list for PBXNativeTarget "CampanadasTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				52043ABAB8986AA35ECBBA6C /* Debug */,
+				02AC2D13AAAC7967CD4F1BE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		91FC41980133C0D25FFCFD09 /* Build configuration list for PBXNativeTarget "LasCampanadas" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -477,6 +674,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		45A1959F5B8B262745C8E9FD /* CampanadasUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CampanadasUI;
+		};
+		8181F0335B5BE2F398865E88 /* CampanadasUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CampanadasUI;
 		};

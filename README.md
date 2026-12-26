@@ -30,3 +30,13 @@ Store Connect, select approved pricing and territories, and submit it for review
 No product means no purchase button. During the crossing, only a successful
 playback callback enables the tip. A fresh launch from 00:01 through the rest
 of January 1 also permits tipping. No content or features require payment.
+
+## Standalone iPhone rehearsal
+
+Use the PhoneRehearsal scheme in Debug. The separate CampanadasTest app
+starts at 23:59:35 when you tap 年越しを始める. Keep it in the foreground.
+After the audio finishes, cancel or confirm the simulated tip. 最初に戻る
+resets the run. This build uses a local confirmation alert and never calls
+StoreKit to purchase. Run Product > Test on a simulator to exercise the
+full sequence including cancellation and retry. Use the Rehearsal scheme
+for the separate StoreKit purchase sheet test.

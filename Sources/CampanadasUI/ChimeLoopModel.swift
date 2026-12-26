@@ -33,6 +33,7 @@ public final class ChimeLoopModel: ObservableObject {
   }
 
   var canToggleTest: Bool { face.liveOffset == nil && finale != .playing }
+  func stopPlayback() { player.perform(ChimeStep(stopAll: true)) }
   public func toggleTest() {
     guard canToggleTest else { return }
     resetAt = nil

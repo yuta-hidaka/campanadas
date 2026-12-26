@@ -13,6 +13,15 @@ public struct ChimeLoopView: View {
     @Environment(\.scenePhase) private var phase
   #endif
 
+  private var endRehearsal: (() -> Void)?
+
+  #if DEBUG && os(iOS)
+    init(endRehearsal: @escaping () -> Void) {
+      self.init()
+      self.endRehearsal = endRehearsal
+    }
+  #endif
+
   public init(player: (any ChimePlaying)? = nil) {
     let resolved = player ?? AVChimePlayer()
     _model = StateObject(wrappedValue: ChimeLoopModel(player: resolved))
@@ -20,6 +29,21 @@ public struct ChimeLoopView: View {
 
   public init(model: ChimeLoopModel) {
     _model = StateObject(wrappedValue: model)
+  }
+
+  @ViewBuilder private var controls: some View {
+    #if os(iOS)
+      if model.offersTip { TipButton(purchase: tip) }
+    #endif
+    Button(model.testTitle) {
+      model.toggleTest()
+    }
+    .font(.system(size: 17, weight: .medium, design: .serif))
+    .buttonStyle(.bordered)
+    .tint(ClockPalette.quiet)
+    .disabled(!model.canToggleTest)
+    .accessibilityIdentifier("chime-test-toggle")
+    .padding(.bottom, 28)
   }
 
   public var body: some View {
@@ -45,18 +69,17 @@ public struct ChimeLoopView: View {
           }
           ClockDial(face: model.face)
 
-          #if os(iOS)
-            if model.offersTip { TipButton(purchase: tip) }
+          #if DEBUG && os(iOS)
+            if let endRehearsal {
+              if model.offersTip { RehearsalTip(purchase: tip) }
+              Text("リハーサル・課金なし").font(.caption).foregroundStyle(ClockPalette.ink)
+              Button("最初に戻る", action: endRehearsal).buttonStyle(.bordered)
+            } else {
+              controls
+            }
+          #else
+            controls
           #endif
-          Button(model.testTitle) {
-            model.toggleTest()
-          }
-          .font(.system(size: 17, weight: .medium, design: .serif))
-          .buttonStyle(.bordered)
-          .tint(ClockPalette.quiet)
-          .disabled(!model.canToggleTest)
-          .accessibilityIdentifier("chime-test-toggle")
-          .padding(.bottom, 28)
         }
         .padding(.horizontal, 10)
         .frame(maxWidth: 420)
@@ -65,22 +88,28 @@ public struct ChimeLoopView: View {
       .scrollBounceBehavior(.basedOnSize)
     }
     #if os(iOS)
-      .task { await NewYearTip.observe(tip) }
+      .task { if endRehearsal == nil { await NewYearTip.observe(tip) } }
       .onChange(of: phase, initial: true) { _, value in
         UIApplication.shared.isIdleTimerDisabled = value == .active
       }
       .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     #endif
     .task {
-      #if DEBUG && targetEnvironment(simulator)
-        let start = Date()
-        let rehearsal = ProcessInfo.processInfo.arguments.contains("-rehearseNewYear")
+      #if DEBUG && os(iOS)
+        let start = ContinuousClock.now
+        let rehearsal =
+          endRehearsal != nil || ProcessInfo.processInfo.arguments.contains("-rehearseNewYear")
         let midnight = CivilCalendar.date(2027, 1, 1, 0, 0, 0, calendar: CivilCalendar.gregorian())
       #endif
+      defer { if endRehearsal != nil { model.stopPlayback() } }
       while !Task.isCancelled {
         var now = Date()
-        #if DEBUG && targetEnvironment(simulator)
-          if rehearsal { now = midnight.addingTimeInterval(now.timeIntervalSince(start) - 25) }
+        #if DEBUG && os(iOS)
+          if rehearsal {
+            let elapsed = start.duration(to: .now).components
+            now = midnight.addingTimeInterval(
+              Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18 - 25)
+          }
         #endif
         model.tick(now)
         try? await Task.sleep(for: .milliseconds(100))
