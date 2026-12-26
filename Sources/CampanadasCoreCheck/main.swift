@@ -223,6 +223,7 @@ private func clockFaceChecks() throws {
 
 @MainActor
 private final class RecordingPlayer: ChimePlaying {
+    var onFinaleEnded: (@MainActor (Bool) -> Void)?
     var cues: [ChimeCue] = []
     var retires = 0
     var stops = 0
@@ -259,8 +260,7 @@ private func loopChecks() throws {
         let model = ChimeLoopModel(
             player: player,
             now: at(2026, 12, 31, 23, 59, 0),
-            calendar: calendar,
-            armsResetTimer: false
+            calendar: calendar
         )
         model.tick(at(2026, 12, 31, 23, 59, 36))
         model.tick(at(2026, 12, 31, 23, 59, 44))
@@ -277,11 +277,11 @@ private func loopChecks() throws {
             "year-cross cues"
         )
         try expectEqual(player.retires, 1, "retires")
-        try expectEqual(model.scheduledReset, 5, "scheduled reset")
+
         try expectEqual(model.state.grapes, 0, "zero grapes")
         try expectEqual(model.state.label, ChimeCopy.feliz, "feliz")
         try expectEqual(model.face.hourOnDial, 12, "new year dial")
-        model.performScheduledReset()
+        model.tick(at(2027, 1, 1, 0, 0, 39))
         try expectEqual(model.state.grapes, 12, "reset grapes")
     }
 
@@ -290,8 +290,7 @@ private func loopChecks() throws {
         let model = ChimeLoopModel(
             player: player,
             now: at(2030, 6, 15, 12, 17, 0),
-            calendar: calendar,
-            armsResetTimer: false
+            calendar: calendar
         )
         try expectEqual(model.testTitle, "TEST", "test title")
         model.toggleTest()

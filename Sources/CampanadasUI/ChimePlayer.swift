@@ -1,62 +1,59 @@
 import AVFoundation
 import CampanadasCore
-import Foundation
 
 @MainActor
 public protocol ChimePlaying: AnyObject {
-    func perform(_ step: ChimeStep)
+  func perform(_ step: ChimeStep)
+  var onFinaleEnded: (@MainActor (Bool) -> Void)? { get set }
 }
 
 public enum ChimeAudio {
-    public static func resourceURL(for cue: ChimeCue) -> URL? {
-        Bundle.module.url(forResource: cue.fileName, withExtension: "mp3")
-    }
+  public static func resourceURL(for cue: ChimeCue) -> URL? {
+    Bundle.module.url(forResource: cue.fileName, withExtension: "mp3")
+  }
 }
 
 @MainActor
-public final class AVChimePlayer: ChimePlaying {
-    private var active: [AVAudioPlayer] = []
+public final class AVChimePlayer: NSObject, ChimePlaying, AVAudioPlayerDelegate {
+  public var onFinaleEnded: (@MainActor (Bool) -> Void)?
+  private var active: [AVAudioPlayer] = []
+  private weak var finale: AVAudioPlayer?
 
-    public init() {
-        #if os(iOS) || os(tvOS)
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .default)
-        try? session.setActive(true)
+  public func perform(_ step: ChimeStep) {
+    if step.stopAll || step.retirePrevious {
+      finale = nil
+      active.forEach { $0.stop() }
+      active.removeAll()
+    }
+    for cue in step.cues {
+      do {
+        #if os(iOS)
+          let session = AVAudioSession.sharedInstance()
+          try session.setCategory(.playback)
+          try session.setActive(true)
         #endif
+        guard let url = ChimeAudio.resourceURL(for: cue) else { throw CocoaError(.fileNoSuchFile) }
+        let player = try AVAudioPlayer(contentsOf: url)
+        player.delegate = self
+        guard player.play() else { throw CocoaError(.fileReadUnknown) }
+        if cue == .cheer { finale = player }
+        active.append(player)
+      } catch {
+        if cue == .cheer { onFinaleEnded?(false) }
+        print("Playback failed for \(cue): \(error)")
+      }
     }
+  }
 
-    public func perform(_ step: ChimeStep) {
-        if step.stopAll {
-            active.forEach { $0.stop() }
-            active.removeAll()
-            return
-        }
+  nonisolated public func audioPlayerDidFinishPlaying(
+    _ player: AVAudioPlayer, successfully flag: Bool
+  ) {
+    let id = ObjectIdentifier(player)
+    Task { @MainActor [weak self] in self?.finished(id, success: flag) }
+  }
 
-        var started: [AVAudioPlayer] = []
-        for cue in step.cues {
-            guard
-                let url = ChimeAudio.resourceURL(for: cue),
-                let player = try? AVAudioPlayer(contentsOf: url)
-            else { continue }
-            player.prepareToPlay()
-            player.play()
-            started.append(player)
-            active.append(player)
-        }
-
-        if step.retirePrevious {
-            let keep = Set(started.map(ObjectIdentifier.init))
-            active.removeAll { player in
-                let id = ObjectIdentifier(player)
-                if keep.contains(id) { return false }
-                player.stop()
-                return true
-            }
-        } else {
-            let keep = Set(started.map(ObjectIdentifier.init))
-            active.removeAll { player in
-                !player.isPlaying && !keep.contains(ObjectIdentifier(player))
-            }
-        }
-    }
+  private func finished(_ id: ObjectIdentifier, success: Bool) {
+    if let finale, ObjectIdentifier(finale) == id { onFinaleEnded?(success) }
+    active.removeAll { ObjectIdentifier($0) == id }
+  }
 }

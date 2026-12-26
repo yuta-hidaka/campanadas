@@ -1,0 +1,19 @@
+{
+  "identifier": "A843CA89",
+  "nonRenewingSubscriptions": [],
+  "products": [{
+    "displayPrice": "0.99",
+    "familyShareable": false,
+    "internalID": "6123460001",
+    "localizations": [
+      {"description":"Optional one-time tip","displayName":"New Year tip","locale":"en_US"},
+      {"description":"Pago único opcional","displayName":"Propina de Año Nuevo","locale":"es_ES"}
+    ],
+    "productID":"com.yuta322.campanadas.tip.newyear",
+    "referenceName":"New Year tip",
+    "type":"Consumable"
+  }],
+  "settings":{"_locale":"en_US","_storefront":"USA"},
+  "subscriptionGroups":[],
+  "version":{"major":3,"minor":0}
+}

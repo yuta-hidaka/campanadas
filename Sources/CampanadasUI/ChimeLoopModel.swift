@@ -4,65 +4,56 @@ import Foundation
 
 @MainActor
 public final class ChimeLoopModel: ObservableObject {
-    @Published public private(set) var state: ChimeState
-    @Published public private(set) var face: ClockFace
-    @Published public private(set) var scheduledReset: TimeInterval?
+  @Published public private(set) var face: ClockFace
+  @Published private var engine: ChimeEngine
+  @Published private var finale: Finale = .idle
+  private enum Finale { case idle, playing, finished, failed }
+  private let player: any ChimePlaying
+  private let calendar: Calendar
+  private var resetAt: Date?
 
-    private var engine: ChimeEngine
-    private let player: any ChimePlaying
-    private let calendar: Calendar
-    private let armsResetTimer: Bool
-    private var resetToken = 0
+  public var state: ChimeState { engine.state }
+  public var testTitle: String { state.isTest ? "TEST STOP" : "TEST" }
+  public var offersTip: Bool {
+    face.isNewYearsDay && !state.isTest && face.liveOffset == nil
+      && (finale == .finished || (finale == .idle && (face.hour > 0 || face.minute > 0)))
+  }
 
-    public init(
-        player: any ChimePlaying,
-        now: Date = Date(),
-        calendar: Calendar = CivilCalendar.gregorian(),
-        isTest: Bool = false,
-        armsResetTimer: Bool = true
-    ) {
-        let engine = ChimeEngine(isTest: isTest)
-        self.engine = engine
-        self.player = player
-        self.calendar = calendar
-        self.armsResetTimer = armsResetTimer
-        state = engine.state
-        face = ClockFace(date: now, calendar: calendar)
+  public init(
+    player: any ChimePlaying, now: Date = Date(), calendar: Calendar = CivilCalendar.gregorian()
+  ) {
+    self.player = player
+    self.calendar = calendar
+    engine = ChimeEngine()
+    face = ClockFace(date: now, calendar: calendar)
+    player.onFinaleEnded = { [weak self] success in
+      guard let self, self.finale == .playing else { return }
+      self.finale = success ? .finished : .failed
     }
+  }
 
-    public var testTitle: String {
-        state.isTest ? "TEST STOP" : "TEST"
-    }
+  var canToggleTest: Bool { face.liveOffset == nil && finale != .playing }
+  public func toggleTest() {
+    guard canToggleTest else { return }
+    resetAt = nil
+    player.perform(engine.setTesting(!state.isTest))
+  }
 
-    public func toggleTest() {
-        apply(engine.setTesting(!state.isTest))
+  public func tick(_ date: Date) {
+    face = ClockFace(date: date, calendar: calendar)
+    if !face.isNewYearsDay { finale = .idle }
+    if face.liveOffset != nil && state.isTest {
+      player.perform(engine.setTesting(false))
+      resetAt = nil
     }
-
-    public func tick(_ date: Date) {
-        face = ClockFace(date: date, calendar: calendar)
-        apply(engine.tick(date, calendar: calendar))
+    if let resetAt, date >= resetAt {
+      self.resetAt = nil
+      engine.finishCelebrationReset()
     }
-
-    public func performScheduledReset() {
-        guard scheduledReset != nil else { return }
-        scheduledReset = nil
-        engine.finishCelebrationReset()
-        state = engine.state
-    }
-
-    private func apply(_ step: ChimeStep) {
-        state = engine.state
-        guard !step.isNoOp else { return }
-        player.perform(step)
-        guard let delay = step.resetGrapesAfter else { return }
-        resetToken += 1
-        let token = resetToken
-        scheduledReset = delay
-        guard armsResetTimer else { return }
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(delay))
-            guard let self, self.resetToken == token else { return }
-            self.performScheduledReset()
-        }
-    }
+    let step = engine.tick(date, calendar: calendar)
+    guard !step.isNoOp else { return }
+    if let delay = step.resetGrapesAfter { resetAt = date.addingTimeInterval(delay) }
+    if step.cues.contains(.cheer) && !state.isTest { finale = .playing }
+    player.perform(step)
+  }
 }
