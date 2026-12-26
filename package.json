@@ -5,7 +5,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "postinstall": "node scripts/fix-boost-podspec.cjs"
+    "postinstall": "node scripts/fix-boost-podspec.cjs && node scripts/fix-yoga-literal.cjs"
   },
   "dependencies": {
     "expo": "~48.0.5",
