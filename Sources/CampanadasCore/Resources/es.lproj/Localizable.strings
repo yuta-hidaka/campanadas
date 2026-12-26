@@ -26,8 +26,15 @@
 "thanks" = "¡Gracias por tu apoyo!";
 "unverified" = "No se pudo verificar la compra.";
 "failed" = "No se pudo enviar la propina.";
-"tip" = "Propina al desarrollador";
 "optional" = "Pago único opcional";
 "retry" = "Volver a cargar el producto";
 "grapes" = "Quedan %d uvas";
 "one" = "Queda 1 uva";
+"tip" = "Apoyar al desarrollador";
+"appeal" = "¡Que vuelvan a sonar el año que viene!";
+"custom" = "Otro importe";
+"continue" = "Confirmar con Apple";
+"invalid" = "Este importe no está disponible.";
+"multiples" = " · Elige de 1 a 10 veces uno de estos importes.";
+"testPayment" = "Compra de prueba. No se cobrará nada.";
+"later" = "Ahora no";

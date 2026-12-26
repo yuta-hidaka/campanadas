@@ -8,12 +8,15 @@
 
 /* Begin PBXBuildFile section */
 		0092B5D1580F0E6A40290403 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B94B5280241C1683EBA9755 /* Assets.xcassets */; };
+		058C44ADE2FC1741B61066FB /* TipsJP.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 0825CD3E9E2F9C10D9205811 /* TipsJP.storekit */; };
 		128C10A69A42274661BBF745 /* TipStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF126E2911D56B290B67C0A /* TipStoreTests.swift */; };
 		2058385234BF55421308E469 /* CampanadasUI in Frameworks */ = {isa = PBXBuildFile; productRef = 45A1959F5B8B262745C8E9FD /* CampanadasUI */; };
 		325DADC1D5ED81B8B577A381 /* Tips.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B3C7C019E67F4380A7303FD3 /* Tips.storekit */; };
+		65B4D99125A98A2BDEA0963A /* TipsEU.storekit in Resources */ = {isa = PBXBuildFile; fileRef = C8D175DA3658D71FD4665B27 /* TipsEU.storekit */; };
 		739A31F51B40F17D2E08B08A /* CampanadasCore in Frameworks */ = {isa = PBXBuildFile; productRef = 11FEB0DF1B4714917EE57E28 /* CampanadasCore */; };
 		876CF589FB5CAAE25BD5530B /* PhoneRehearsalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */; };
 		8C268A237C0A18C2CBB8CCB8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B94B5280241C1683EBA9755 /* Assets.xcassets */; };
+		8CE6B93A0088379C1533DB61 /* TipsJP.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 0825CD3E9E2F9C10D9205811 /* TipsJP.storekit */; };
 		9EC9A813D7F9304562D5C0B4 /* CampanadasMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8268118F8D24741F19FE82AA /* CampanadasMain.swift */; };
 		A0890BBA62AE6EDDD55ACC04 /* Bells.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B4F95F1CB8474353CCD5E5 /* Bells.swift */; };
 		AEB40C780EB0828750B45EC6 /* CampanadasUI in Frameworks */ = {isa = PBXBuildFile; productRef = A0B0A49FBE5992403BEE5A55 /* CampanadasUI */; };
@@ -83,6 +86,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0825CD3E9E2F9C10D9205811 /* TipsJP.storekit */ = {isa = PBXFileReference; path = TipsJP.storekit; sourceTree = "<group>"; };
 		15E430243B91E5EE1A89977D /* CampanadasTest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CampanadasTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		383B4960895029F495CC5EB0 /* LasCampanadas.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LasCampanadas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRehearsalTests.swift; sourceTree = "<group>"; };
@@ -93,6 +97,7 @@
 		A3B4F95F1CB8474353CCD5E5 /* Bells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bells.swift; sourceTree = "<group>"; };
 		B3C7C019E67F4380A7303FD3 /* Tips.storekit */ = {isa = PBXFileReference; path = Tips.storekit; sourceTree = "<group>"; };
 		BD0F0B44A5399A677BCCE347 /* LasCampanadasLive.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LasCampanadasLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8D175DA3658D71FD4665B27 /* TipsEU.storekit */ = {isa = PBXFileReference; path = TipsEU.storekit; sourceTree = "<group>"; };
 		CAF126E2911D56B290B67C0A /* TipStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStoreTests.swift; sourceTree = "<group>"; };
 		D01970E0F4E3EA599FC3F1D9 /* TipStoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F436050F26A8A34658013D80 /* CampanadasTestLive.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CampanadasTestLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -164,6 +169,8 @@
 			children = (
 				710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */,
 				B3C7C019E67F4380A7303FD3 /* Tips.storekit */,
+				C8D175DA3658D71FD4665B27 /* TipsEU.storekit */,
+				0825CD3E9E2F9C10D9205811 /* TipsJP.storekit */,
 				CAF126E2911D56B290B67C0A /* TipStoreTests.swift */,
 			);
 			name = Tests;
@@ -392,6 +399,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				E0507860D54CE3002C196E7A /* Tips.storekit in Resources */,
+				65B4D99125A98A2BDEA0963A /* TipsEU.storekit in Resources */,
+				8CE6B93A0088379C1533DB61 /* TipsJP.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -400,6 +409,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				325DADC1D5ED81B8B577A381 /* Tips.storekit in Resources */,
+				058C44ADE2FC1741B61066FB /* TipsJP.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,7 @@
     @StateObject private var session = BellSession()
     @StateObject private var tip = TipPurchase()
     @Environment(\.scenePhase) private var phase
+    @State private var selection: SupportSelection?
     @State private var showTipTest = false
     private let test: Bool
     private var storeTest: Bool {
@@ -50,7 +51,7 @@
                     now: display, target: run.practice ? simulatedMidnight : run.midnight))
               }
               if session.finished && (storeTest || (!run.practice && face.isNewYearsDay)) {
-                TipButton(purchase: tip, showUnavailable: storeTest)
+                TipButton(purchase: tip, showUnavailable: storeTest, selection: $selection)
               }
               if run.practice {
                 Text(test ? localized("noCharge") : localized("practice")).font(.caption)
@@ -84,10 +85,12 @@
               if test {
                 Button(localized("store")) { showTipTest.toggle() }.accessibilityIdentifier(
                   "test-store")
-                if showTipTest { TipButton(purchase: tip, showUnavailable: true) }
+                if showTipTest {
+                  TipButton(purchase: tip, showUnavailable: true, selection: $selection)
+                }
               } else if face.isNewYearsDay && (face.hour > 0 || face.minute > 0) {
                 Text(localized("happy"))
-                TipButton(purchase: tip)
+                TipButton(purchase: tip, selection: $selection)
               }
             }
             if !session.message.isEmpty { Text(session.message).font(.footnote) }
@@ -114,6 +117,13 @@
                 practice: false))
           }
         }
+      }
+      .sheet(item: $selection) { choice in
+        SupportChoices(purchase: tip, products: choice.products, testing: choice.testing)
+          .presentationDetents([.medium, .large])
+      }
+      .onChange(of: tip.state) { _, state in
+        if state == .pending || state == .thanked || state == .unverified { selection = nil }
       }
       .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
       .preferredColorScheme(.light)

@@ -26,8 +26,15 @@
 "thanks" = "Thank you for your support!";
 "unverified" = "Couldn’t verify the purchase";
 "failed" = "Couldn’t send the tip";
-"tip" = "Tip the developer";
 "optional" = "Optional one-time payment";
 "retry" = "Reload product";
 "grapes" = "%d grapes left";
 "one" = "1 grape left";
+"tip" = "Support the developer";
+"appeal" = "Help ring in next year, too.";
+"custom" = "Enter an amount";
+"continue" = "Review with Apple";
+"invalid" = "This amount is unavailable.";
+"multiples" = " · Enter 1 to 10 times either price.";
+"testPayment" = "Test purchase. You won’t be charged.";
+"later" = "Not now";

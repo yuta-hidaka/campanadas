@@ -27,9 +27,24 @@ The optional production tip appears on January 1 after the finale, or from
 - Regenerate the checked-in project with xcodegen generate after changing
   project.yml. Production and development each embed their own widget.
 
+## Developer support
+
+The app reads localized prices from StoreKit. Device language and the
+App Store billing currency are independent. The two consumables have these
+target prices in the local test catalogs.
+
+| Product ID | EUR | USD | JPY |
+| --- | ---: | ---: | ---: |
+| com.yuta322.campanadas.tip.newyear | 1 | 1 | 100 |
+| com.yuta322.campanadas.tip.newyear.large | 5 | 5 | 500 |
+
+Custom input must equal an available unit price times 1–10. The app
+chooses the smallest quantity that matches exactly and requests a single
+transaction. Invalid amounts never initiate payment.
+
 ## Distribution
 
-Use LasCampanadas with com.yuta322.campanadas. Configure the consumable
-com.yuta322.campanadas.tip.newyear in App Store Connect, approve pricing
-and territories, and submit for review. The release app does not link
-StoreKitTest or ship the test catalog.
+Use LasCampanadas with com.yuta322.campanadas. Verify available price
+points, territory settings and approved prices for both product IDs in App
+Store Connect before submitting. Local catalogs have no effect on production.
+The release app does not link StoreKitTest or ship test catalogs.
