@@ -15,7 +15,6 @@
 "cancelAlert" = "Cancel reminder";
 "testAlert" = "Test notification in 8 seconds";
 "remind" = "Remind me Dec 31 at 11:58 pm";
-"store" = "Test the Apple purchase screen";
 "allow" = "Allow notifications in Settings";
 "preview" = "Test notification. Tap to open the countdown.";
 "ready" = "Grapes ready? Open the app to hear the chimes.";
@@ -32,9 +31,9 @@
 "one" = "1 grape left";
 "tip" = "Support the developer";
 "appeal" = "Help ring in next year, too.";
-"custom" = "Enter an amount";
-"continue" = "Review with Apple";
-"invalid" = "This amount is unavailable.";
-"multiples" = " · Enter 1 to 10 times either price.";
 "testPayment" = "Test purchase. You won’t be charged.";
 "later" = "Not now";
+"more" = "Give more";
+"share" = "Share New Year wishes";
+"greeting" = "Happy New Year! 🎉 Wishing you a joyful %d! 🥂";
+"store" = "Test support and sharing";

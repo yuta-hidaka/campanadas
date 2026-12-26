@@ -59,9 +59,7 @@ struct SupportChoices: View {
   @ObservedObject var purchase: TipPurchase
   let products: [Product]
   let testing: Bool
-  @State private var input = ""
-  @State private var editing = false
-  @FocusState private var focused: Bool
+  @State private var expanded = false
   @Environment(\.dismiss) private var dismiss
 
   var body: some View {
@@ -69,44 +67,24 @@ struct SupportChoices: View {
       ScrollView {
         VStack(spacing: 18) {
           Text(localized("appeal")).font(.headline).multilineTextAlignment(.center)
-          HStack {
-            ForEach(products, id: \.id) { product in
-              Button {
-                send(product, 1)
-              } label: {
-                Text(product.displayPrice).frame(maxWidth: .infinity, minHeight: 38)
+          ForEach(SupportAmount.allCases, id: \.self) { option in
+            let id = option == .small ? NewYearTip.id : NewYearTip.id + ".large"
+            if let product = products.first(where: { $0.id == id }) {
+              if option == .extra && !expanded {
+                Button { expanded = true } label: {
+                  Label(localized("more"), systemImage: "chevron.down")
+                }.accessibilityIdentifier("tip-more")
+              } else {
+                let total = option.total(unit: product.price).formatted(product.priceFormatStyle)
+                Button {
+                  Task { await NewYearTip.buy(product, quantity: option.quantity, purchase: purchase) }
+                } label: {
+                  Text(total).fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 32)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("tip-" + option.rawValue)
               }
-              .buttonStyle(.borderedProminent)
-              .accessibilityIdentifier(product.id == NewYearTip.id ? "tip-small" : "tip-large")
             }
-          }
-          if editing, let first = products.first {
-            HStack {
-              Text(first.priceFormatStyle.currencyCode).foregroundStyle(.secondary)
-              TextField(localized("custom"), text: $input)
-                #if os(iOS)
-                  .keyboardType(.decimalPad)
-                #endif
-                .textFieldStyle(.roundedBorder).focused($focused).accessibilityIdentifier("amount")
-            }
-            if let match = SupportAmount.resolve(input, prices: products.map(\.price)) {
-              let product = products[match.productIndex]
-              let total = (product.price * Decimal(match.quantity)).formatted(
-                product.priceFormatStyle)
-              Button(localized("continue") + " · " + total) { send(product, match.quantity) }
-                .buttonStyle(.borderedProminent).accessibilityIdentifier("tip-confirm")
-            } else if !input.isEmpty {
-              Text(localized("invalid")).foregroundStyle(.red).font(.footnote)
-                .accessibilityIdentifier("invalid-amount")
-            }
-            Text(products.map { $0.displayPrice }.joined(separator: " / ") + localized("multiples"))
-              .font(.footnote)
-          } else {
-            Button(localized("custom")) {
-              editing = true
-              focused = true
-            }
-            .accessibilityIdentifier("tip-custom")
           }
           if purchase.state == .failed { Text(localized("failed")).foregroundStyle(.red) }
           if purchase.state == .purchasing { ProgressView() }
@@ -124,10 +102,5 @@ struct SupportChoices: View {
         }
       }
     }.interactiveDismissDisabled(!purchase.canBuy)
-  }
-
-  private func send(_ product: Product, _ quantity: Int) {
-    focused = false
-    Task { await NewYearTip.buy(product, quantity: quantity, purchase: purchase) }
   }
 }

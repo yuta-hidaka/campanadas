@@ -38,9 +38,10 @@ target prices in the local test catalogs.
 | com.yuta322.campanadas.tip.newyear | 1 | 1 | 100 |
 | com.yuta322.campanadas.tip.newyear.large | 5 | 5 | 500 |
 
-Custom input must equal an available unit price times 1–10. The app
-chooses the smallest quantity that matches exactly and requests a single
-transaction. Invalid amounts never initiate payment.
+Show one small unit, one large unit and two large units. Reveal six large
+units under More. Each choice uses one purchase and shows its full total.
+The share sheet contains only the localized New Year greeting and year.
+It is available even if the store is offline.
 
 ## Distribution
 

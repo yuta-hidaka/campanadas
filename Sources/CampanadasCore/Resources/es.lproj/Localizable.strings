@@ -15,7 +15,6 @@
 "cancelAlert" = "Cancelar aviso";
 "testAlert" = "Probar aviso en 8 segundos";
 "remind" = "Avisarme el 31 dic a las 23:58";
-"store" = "Probar la compra con Apple";
 "allow" = "Activa las notificaciones en Ajustes";
 "preview" = "Aviso de prueba. Toca para abrir la cuenta atrás.";
 "ready" = "¡Prepara las uvas! Abre la app para escuchar las campanadas.";
@@ -32,9 +31,9 @@
 "one" = "Queda 1 uva";
 "tip" = "Apoyar al desarrollador";
 "appeal" = "¡Que vuelvan a sonar el año que viene!";
-"custom" = "Otro importe";
-"continue" = "Confirmar con Apple";
-"invalid" = "Este importe no está disponible.";
-"multiples" = " · Elige de 1 a 10 veces uno de estos importes.";
 "testPayment" = "Compra de prueba. No se cobrará nada.";
 "later" = "Ahora no";
+"more" = "Aportar más";
+"share" = "Compartir felicitación";
+"greeting" = "¡Feliz %d! 🎉 Que este año te traiga muchas alegrías. 🥂";
+"store" = "Probar el apoyo y la opción de compartir";

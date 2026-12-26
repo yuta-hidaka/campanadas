@@ -51,6 +51,7 @@
                     now: display, target: run.practice ? simulatedMidnight : run.midnight))
               }
               if session.finished && (storeTest || (!run.practice && face.isNewYearsDay)) {
+                greeting(run.practice ? simulatedMidnight : run.midnight)
                 TipButton(purchase: tip, showUnavailable: storeTest, selection: $selection)
               }
               if run.practice {
@@ -86,10 +87,12 @@
                 Button(localized("store")) { showTipTest.toggle() }.accessibilityIdentifier(
                   "test-store")
                 if showTipTest {
+                  greeting(CivilCalendar.gregorian().dateInterval(of: .year, for: now)?.end ?? now)
                   TipButton(purchase: tip, showUnavailable: true, selection: $selection)
                 }
               } else if face.isNewYearsDay && (face.hour > 0 || face.minute > 0) {
                 Text(localized("happy"))
+                greeting(now)
                 TipButton(purchase: tip, selection: $selection)
               }
             }
@@ -140,6 +143,15 @@
       .onChange(of: phase) { _, next in
         if next == .active { Task { await session.becameActive() } }
       }
+    }
+
+    private func greeting(_ date: Date) -> some View {
+      let year = CivilCalendar.gregorian().component(.year, from: date)
+      return ShareLink(item: String(format: localized("greeting"), year)) {
+        Label(localized("share"), systemImage: "square.and.arrow.up")
+      }
+      .buttonStyle(.bordered)
+      .accessibilityIdentifier("share-greeting")
     }
 
     private func title(_ phase: ChimeState.Phase) -> String {

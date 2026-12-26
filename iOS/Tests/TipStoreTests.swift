@@ -1,3 +1,4 @@
+import CampanadasCore
 import StoreKit
 import StoreKitTest
 import XCTest
@@ -40,14 +41,18 @@ extension TipStoreTests {
       XCTAssertEqual(items.count, 2)
       XCTAssertEqual(items.map(\.price), [Decimal(base), Decimal(5 * base)])
       XCTAssertEqual(items.map { $0.priceFormatStyle.currencyCode }, [currency, currency])
-      let product = try XCTUnwrap(items.first)
-      let purchase = TipPurchase()
-      let receipt = await NewYearTip.buy(product, quantity: 3, purchase: purchase)
-      XCTAssertEqual(purchase.state, .thanked)
-      let tx = try XCTUnwrap(receipt)
-      XCTAssertEqual(tx.purchasedQuantity, 3)
-      XCTAssertEqual(tx.environment, .xcode)
-      XCTAssertEqual(session.allTransactions().count, 1)
+      for (option, multiplier) in zip(SupportAmount.allCases, [1, 5, 10, 30]) {
+        let product = try XCTUnwrap(option == .small ? items.first : items.last)
+        XCTAssertEqual(option.total(unit: product.price), Decimal(base * multiplier))
+        let purchase = TipPurchase()
+        let receipt = await NewYearTip.buy(product, quantity: option.quantity, purchase: purchase)
+        XCTAssertEqual(purchase.state, .thanked)
+        let tx = try XCTUnwrap(receipt)
+        XCTAssertEqual(tx.productID, product.id)
+        XCTAssertEqual(tx.purchasedQuantity, option.quantity)
+        XCTAssertEqual(tx.environment, .xcode)
+      }
+      XCTAssertEqual(session.allTransactions().count, 4)
     }
   }
 }
