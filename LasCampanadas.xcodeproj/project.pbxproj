@@ -16,6 +16,7 @@
 		739A31F51B40F17D2E08B08A /* CampanadasCore in Frameworks */ = {isa = PBXBuildFile; productRef = 11FEB0DF1B4714917EE57E28 /* CampanadasCore */; };
 		876CF589FB5CAAE25BD5530B /* PhoneRehearsalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */; };
 		8C268A237C0A18C2CBB8CCB8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B94B5280241C1683EBA9755 /* Assets.xcassets */; };
+		A1B2C3D4E5F6000102030406 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000102030405 /* PrivacyInfo.xcprivacy */; };
 		8CE6B93A0088379C1533DB61 /* TipsJP.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 0825CD3E9E2F9C10D9205811 /* TipsJP.storekit */; };
 		9EC9A813D7F9304562D5C0B4 /* CampanadasMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8268118F8D24741F19FE82AA /* CampanadasMain.swift */; };
 		A0890BBA62AE6EDDD55ACC04 /* Bells.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B4F95F1CB8474353CCD5E5 /* Bells.swift */; };
@@ -92,6 +93,7 @@
 		710AF01717095A3F50CEE1E2 /* PhoneRehearsalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRehearsalTests.swift; sourceTree = "<group>"; };
 		7751FD15B9BF13716BC8E2EA /* campanadas-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "campanadas-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		7B94B5280241C1683EBA9755 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000102030405 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8268118F8D24741F19FE82AA /* CampanadasMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampanadasMain.swift; sourceTree = "<group>"; };
 		A1BD279A9AC438245F1A894F /* PhoneRehearsalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhoneRehearsalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3B4F95F1CB8474353CCD5E5 /* Bells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bells.swift; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 			isa = PBXGroup;
 			children = (
 				7B94B5280241C1683EBA9755 /* Assets.xcassets */,
+				A1B2C3D4E5F6000102030405 /* PrivacyInfo.xcprivacy */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -391,6 +394,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C268A237C0A18C2CBB8CCB8 /* Assets.xcassets in Resources */,
+				A1B2C3D4E5F6000102030406 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -527,6 +531,8 @@
 		2A01B899E5B2F9C2AB778D66 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-8220669417943263~7955364104";
+				"ADMOB_APP_ID[sdk=iphonesimulator*]" = "ca-app-pub-3940256099942544~1458002511";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 300;
@@ -573,6 +579,7 @@
 		3AD93B8C3ACBD4A300835AE8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 300;

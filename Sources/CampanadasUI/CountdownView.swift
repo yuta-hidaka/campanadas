@@ -23,7 +23,7 @@ struct CountdownView: View {
     VStack(spacing: 3) {
       Text(String(format: "%02d", value))
         .font(.system(size: 34, weight: .semibold, design: .rounded).monospacedDigit())
-        .foregroundStyle(Color(red: 0.11, green: 0.15, blue: 0.22))
+        .foregroundStyle(Color(red: 0.96, green: 0.80, blue: 0.54))
         .accessibilityIdentifier("count-" + key)
       Text(localized(key)).font(.subheadline.weight(.medium)).foregroundStyle(ClockPalette.ink)
     }

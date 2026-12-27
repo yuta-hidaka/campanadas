@@ -1,0 +1,35 @@
+{
+  "en-US": {
+    "name": "Las Campanadas",
+    "subtitle": "12 Grapes, New Year Countdown",
+    "promotional_text": "Get your 12 grapes ready and welcome the New Year with twelve chimes, a live countdown and a celebration to share.",
+    "description": "Celebrate New Year's Eve with Las Campanadas, inspired by Spain's tradition of eating twelve grapes with the twelve midnight chimes. Wherever you are, ring in the New Year at your local midnight.\n\n• Follow the countdown to the New Year on a classic clock.\n• Get your twelve grapes ready and keep track of the chimes, one grape at a time.\n• Enable optional reminders and follow the countdown on the Lock Screen or Dynamic Island when Live Activities are available.\n• Rehearse the countdown before New Year's Eve.\n• Welcome the New Year with a festive celebration and share a greeting with friends and family.\n\nThe native iOS app requires no account or subscription and includes ads. All features are free; you can choose to support the developer with an optional one-time tip.\n\nOpen the app before midnight to hear the chimes. Notifications and Live Activities depend on your device settings and iOS version.",
+    "keywords": "nye,midnight,chimes,bells,grapes,clock,celebration,nochevieja,tradition,party",
+    "release_notes": "A new native iOS experience for the New Year: redesigned clock and countdown, twelve-grape guidance, fireworks, optional reminders and Live Activities, a rehearsal mode, New Year greetings to share, and optional developer support. Now available in English, Spanish and Japanese.",
+    "support_url": "https://campanadas.netlify.app/support/",
+    "privacy_url": "https://campanadas.netlify.app/privacy/",
+    "marketing_url": "https://campanadas.netlify.app/"
+  },
+  "es-ES": {
+    "name": "Las Campanadas",
+    "subtitle": "12 uvas, 12 campanadas",
+    "promotional_text": "Prepara las doce uvas y despide el año con las campanadas, una cuenta atrás en directo y una felicitación para compartir.",
+    "description": "Despide el año con Las Campanadas y disfruta de la tradición de tomar doce uvas al son de las doce campanadas de medianoche. Celebra el Año Nuevo allí donde estés, a las doce de la noche de tu hora local.\n\n• Sigue la cuenta atrás para el Año Nuevo en un reloj clásico.\n• Prepara las doce uvas y toma una con cada campanada.\n• Activa los recordatorios opcionales y sigue la cuenta atrás en la pantalla bloqueada o en Dynamic Island cuando las actividades en directo estén disponibles.\n• Ensaya las campanadas antes de Nochevieja.\n• Da la bienvenida al nuevo año y comparte una felicitación con tus seres queridos.\n\nLa versión nativa para iOS no requiere cuenta ni suscripción e incluye anuncios. Todas las funciones son gratuitas; si lo deseas, puedes apoyar al desarrollador con una aportación puntual.\n\nAbre la app antes de medianoche para escuchar las campanadas. Las notificaciones y las actividades en directo dependen de los ajustes del dispositivo y de la versión de iOS.",
+    "keywords": "nochevieja,año nuevo,reloj,cuenta atrás,medianoche,fin de año,uvas,fiesta,tradición",
+    "release_notes": "Una nueva versión nativa para iOS: reloj y cuenta atrás renovados, guía de las doce uvas, fuegos artificiales, recordatorios opcionales y actividades en directo, ensayo de las campanadas, felicitaciones para compartir y apoyo voluntario al desarrollador. Disponible en español, inglés y japonés.",
+    "support_url": "https://campanadas.netlify.app/support/",
+    "privacy_url": "https://campanadas.netlify.app/privacy/",
+    "marketing_url": "https://campanadas.netlify.app/"
+  },
+  "ja": {
+    "name": "Las Campanadas",
+    "subtitle": "12粒のぶどうで新年を祝う",
+    "promotional_text": "ぶどうを12粒用意して、年越しを楽しもう。12回の鐘とカウントダウンで新年を迎え、大切な人に挨拶を届けよう。",
+    "description": "スペインでは、大晦日の午前0時に鳴る12回の鐘に合わせて、ぶどうを1粒ずつ食べ、新年の幸運を願います。Las Campanadasで、その年越しの風習を一緒に楽しみませんか。世界のどこにいても、端末の現地時刻に合わせて新年を迎えられます。\n\n・クラシックな時計と年越しまでのカウントダウン\n・12回の鐘に合わせたぶどうのガイド\n・任意のリマインダーと、対応端末のロック画面・Dynamic Islandでのカウントダウン\n・大晦日前に試せるリハーサル\n・新年を祝う演出と、家族や友人への新年の挨拶の共有\n\niOSネイティブ版はアカウント登録やサブスクリプションが不要で、広告が表示されます。すべての機能を無料で利用できます。気に入っていただけたら、任意の一度きりの支援で開発者を応援できます。\n\n鐘を聞くには年が明ける前にアプリを開いてください。通知やLive Activitiesの表示は、端末の設定やiOSのバージョンに依存します。",
+    "keywords": "年越し,大晦日,新年,カウントダウン,時計,ぶどう,スペイン,鐘,正月",
+    "release_notes": "iOSネイティブ版に刷新しました。時計とカウントダウンのデザインを一新し、12粒のぶどうのガイド、花火、任意の通知とLive Activities、リハーサル、新年の挨拶のシェア、任意の開発者支援を追加・改善しました。日本語・スペイン語・英語に対応しています。",
+    "support_url": "https://campanadas.netlify.app/support/",
+    "privacy_url": "https://campanadas.netlify.app/privacy/",
+    "marketing_url": "https://campanadas.netlify.app/"
+  }
+}

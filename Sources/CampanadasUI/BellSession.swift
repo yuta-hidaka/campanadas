@@ -11,6 +11,9 @@
     @Published private(set) var finished = false
     @Published private(set) var message = ""
     @Published private(set) var reminder = false
+    @Published var muted = false {
+      didSet { player?.volume = muted ? 0 : 1 }
+    }
     private var player: AVAudioPlayer?
     private var liveID: String?
     private var live: Activity<BellAttributes>? {
@@ -223,6 +226,7 @@
           throw CocoaError(.fileNoSuchFile)
         }
         let audio = try AVAudioPlayer(contentsOf: url)
+        audio.volume = muted ? 0 : 1
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback)
         try session.setActive(true)

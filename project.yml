@@ -10,6 +10,8 @@ targets:
     sources:
       - Sources/Campanadas
       - iOS/Assets.xcassets
+      - path: iOS/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Campanadas
         product: CampanadasUI
@@ -23,6 +25,9 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         UIBackgroundModes: [audio]
         NSSupportsLiveActivities: true
+        GADApplicationIdentifier: "$(ADMOB_APP_ID)"
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
         UILaunchScreen: {}
     settings:
       base:
@@ -38,6 +43,12 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
+        Release:
+          ADMOB_APP_ID: ca-app-pub-8220669417943263~7955364104
+          "ADMOB_APP_ID[sdk=iphonesimulator*]": ca-app-pub-3940256099942544~1458002511
   TipStoreTests:
     type: bundle.unit-test
     platform: iOS
@@ -78,6 +89,9 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         UIBackgroundModes: [audio]
         NSSupportsLiveActivities: true
+        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
         UILaunchScreen: {}
     settings:
       base:
@@ -161,6 +175,7 @@ schemes:
     build:
       targets:
         CampanadasTest: all
+        LasCampanadas: [test]
     run:
       storeKitConfiguration: iOS/Tests/Tips.storekit
     test:

@@ -25,7 +25,20 @@
 "grapes" = "%d grapes left";
 "one" = "1 grape left";
 "tip" = "Support the developer";
-"appeal" = "Help ring in next year, too.";
+"appeal" = "Here’s to another year";
+"supportDescription" = "If we made your night a little brighter, your support helps improve this app.";
+"tipCaption.small" = "A little thanks";
+"tipCaption.large" = "Thank you";
+"tipCaption.toast" = "Next year";
+"supportAmount" = "Support with %@";
+"backToClock" = "Back to clock";
+"backToCelebration" = "Back to celebration";
+"legal.privacy" = "Privacy Policy";
+"legal.terms" = "Terms of Service";
+"legal.support" = "Support";
+"muteSound" = "Mute chimes";
+"enableSound" = "Unmute chimes";
+"bellNumber" = "Chime %d of 12";
 "testPayment" = "Test purchase. You won’t be charged.";
 "later" = "Not now";
 "more" = "Give more";
@@ -44,3 +57,4 @@
 "alert.two" = "🔔 Two minutes left! Open the app for the bells.";
 "alert.midnight" = "🎆 Happy New Year!";
 "allowLive" = "Allow Live Activities in Settings.";
+"adPrivacy" = "Ad privacy";

@@ -25,7 +25,20 @@
 "grapes" = "残り%d粒";
 "one" = "残り1粒";
 "tip" = "開発者を応援する";
-"appeal" = "来年も、この鐘を一緒に。";
+"appeal" = "また来年も、一緒に。";
+"tipCaption.small" = "小さな応援";
+"tipCaption.large" = "ありがとう";
+"tipCaption.toast" = "来年への応援";
+"supportDescription" = "年越しを楽しんでいただけたら、開発を応援していただけると嬉しいです。";
+"supportAmount" = "%@で応援する";
+"backToClock" = "時計に戻る";
+"backToCelebration" = "お祝いに戻る";
+"legal.privacy" = "プライバシーポリシー";
+"legal.terms" = "利用規約";
+"legal.support" = "サポート";
+"muteSound" = "鐘の音を消す";
+"enableSound" = "鐘の音を出す";
+"bellNumber" = "鐘 %d／12回";
 "testPayment" = "テスト用です。請求はありません。";
 "later" = "今はしない";
 "more" = "もっと応援する";
@@ -44,3 +57,4 @@
 "alert.two" = "🔔 あと2分！アプリを開いて鐘を待ちましょう。";
 "alert.midnight" = "🎆 あけましておめでとう！";
 "allowLive" = "設定でライブアクティビティを許可してください。";
+"adPrivacy" = "広告のプライバシー";

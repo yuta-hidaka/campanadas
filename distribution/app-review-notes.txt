@@ -1,0 +1,22 @@
+Las Campanadas celebrates the Spanish New Year's Eve tradition of taking twelve grapes with the twelve chimes at local midnight. Its next major event is December 31, 2026 / January 1, 2027. Please consider the event timing in review.
+
+No login is required. The app is free, with no feature gated behind payment. A banner ad may appear on the ordinary countdown screen; there are no interstitial ads.
+
+APP PRIVACY — VERSION 3.0.0 (BUILD 300):
+The current App Store privacy label remains in place for the live version 1.2.4. It is not the disclosure for build 300. Build 300 uses Google Mobile Ads 13.13.0 and User Messaging Platform 3.1.0. The app does not request App Tracking Transparency authorization or location permission. Ad requests are gated by the SDK's consent status, and the app offers ad privacy options when required.
+
+The bundled Google Mobile Ads manifest lists coarse location, device ID, advertising data, and product interaction as linked to the user for third-party advertising, developer advertising, and analytics. The SDK's manifest marks device ID as potentially used for tracking. The app does not request access to IDFA. The manifest also lists unlinked crash data for analytics and unlinked performance and other diagnostic data for advertising and analytics. The consent SDK lists unlinked coarse location, performance data, and product interaction for app functionality.
+
+App Privacy answers apply at the app level, so publishing them now would change the label shown for version 1.2.4. We plan to update the label as part of the manual release of 3.0.0 so it reflects the version available to users. If the label must be updated before approval, please let us know the appropriate way to handle the transition while 1.2.4 remains available.
+
+REVIEW STEPS:
+1. Open the app and view the live countdown. Tap the visible countdown rehearsal button. The rehearsal lasts approximately 72 seconds and reproduces the chimes and twelve-grape sequence without changing the phone's date.
+2. After rehearsal, the celebration screen shows the New Year greeting, fireworks, developer support and sharing. Tap the support button, review the three optional amounts, and expand More to see the fourth. Tap a choice to test the StoreKit confirmation in Apple's sandbox. Use the system share sheet to share a greeting. End the rehearsal to return to the ordinary countdown.
+3. On the real New Year's Eve the app uses the device's local calendar and time; open it before midnight. Optional local notifications and Live Activities are controlled by permission and device settings. Notification permission is not necessary for the basic countdown.
+4. The two consumable product IDs are com.yuta322.campanadas.tip.newyear and com.yuta322.campanadas.tip.newyear.large. The four choices are quantities 1 of the small product and 1, 2 and 6 of the large product. StoreKit supplies the localized prices; no subscription or external payment is used. A tip does not unlock anything.
+5. The 24-hour celebration is shown on January 1 local time. The rehearsal is intentionally accessible year-round so review does not depend on the calendar date.
+
+Support: https://campanadas.netlify.app/support/
+Privacy policy: https://campanadas.netlify.app/privacy/
+Terms of service: https://campanadas.netlify.app/terms/
+The three pages are available in English, Spanish and Japanese. Before submission, confirm the corresponding links are reachable from the final app.

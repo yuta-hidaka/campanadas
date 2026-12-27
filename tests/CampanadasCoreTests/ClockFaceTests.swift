@@ -19,6 +19,20 @@ struct ClockFaceTests {
         #expect(face.secondAngle == 183)
     }
 
+    @Test func secondHandStepsAtCivilSecondBoundaries() {
+        let calendar = CivilCalendar.gregorian(timeZone: TimeZone(secondsFromGMT: 9 * 3600)!)
+        let midnight = CivilCalendar.date(2027, 1, 1, 0, 0, 0, calendar: calendar)
+        let samples: [(TimeInterval, Double)] = [
+            (-2, 348), (-1.75, 348), (-1.25, 348),
+            (-1, 354), (-0.75, 354), (-0.25, 354),
+            (0, 0), (0.25, 0), (0.75, 0), (1, 6), (5.5, 30),
+        ]
+        for (offset, expected) in samples {
+            let face = ClockFace(date: midnight.addingTimeInterval(offset), calendar: calendar)
+            #expect(face.secondTickAngle == expected)
+        }
+    }
+
     @Test func readsCivilTimeFromTheSameCalendar() {
         let calendar = CivilCalendar.gregorian(timeZone: TimeZone(secondsFromGMT: 9 * 3600)!)
         let date = CivilCalendar.date(2026, 12, 31, 23, 59, 58, calendar: calendar)

@@ -1,4 +1,17 @@
 "until" = "Cuenta atrás para %d";
+"supportDescription" = "Si has disfrutado de la celebración, puedes apoyar al desarrollador.";
+"supportAmount" = "Apoyar con %@";
+"tipCaption.small" = "Un gesto";
+"tipCaption.large" = "Gracias";
+"tipCaption.toast" = "Otro año";
+"backToClock" = "Volver al reloj";
+"backToCelebration" = "Volver a la celebración";
+"legal.privacy" = "Política de privacidad";
+"legal.terms" = "Condiciones de uso";
+"legal.support" = "Ayuda";
+"muteSound" = "Silenciar las campanadas";
+"enableSound" = "Activar el sonido de las campanadas";
+"bellNumber" = "Campanada %d de 12";
 "days" = "Días";
 "hours" = "Horas";
 "minutes" = "Minutos";
@@ -44,3 +57,4 @@
 "alert.two" = "🔔 ¡Quedan dos minutos! Abre la app para las campanadas.";
 "alert.midnight" = "🎆 ¡Feliz Año Nuevo!";
 "allowLive" = "Permite las actividades en directo en Ajustes.";
+"adPrivacy" = "Privacidad de anuncios";
