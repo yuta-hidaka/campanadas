@@ -1,160 +1,158 @@
 import Foundation
 
 public enum ChimeCopy {
-    public static let prepare = "Prepararos para comer las uvas !!!"
-    public static let cuartos = "Los Cuartos  !!!"
-    public static let campanadas = "Las Campanadas  !!!"
-    public static let feliz = "Feliz año nuevo!!!🥳"
-    public static let grapeCount = 12
+  public static let prepare = "¡Prepara las doce uvas!"
+  public static let cuartos = "Los cuartos"
+  public static let campanadas = "¡Las doce campanadas!"
+  public static let feliz = "¡Feliz Año Nuevo!"
+  public static let grapeCount = 12
 }
 
 public enum ChimeCue: String, CaseIterable, Equatable, Sendable {
-    case readyBell
-    case cuartos
-    case campanada
-    case cheer
+  case readyBell
+  case cuartos
+  case campanada
+  case cheer
 
-    public var fileName: String {
-        switch self {
-        case .readyBell: "bell2"
-        case .cuartos: "cuartos"
-        case .campanada: "bell"
-        case .cheer: "cheer"
-        }
+  public var fileName: String {
+    switch self {
+    case .readyBell: "bell2"
+    case .cuartos: "cuartos"
+    case .campanada: "bell"
+    case .cheer: "cheer"
     }
+  }
 }
 
 public struct ChimeStep: Equatable, Sendable {
-    public var cues: [ChimeCue]
-    public var retirePrevious: Bool
-    public var stopAll: Bool
-    public var resetGrapesAfter: TimeInterval?
+  public var cues: [ChimeCue]
+  public var retirePrevious: Bool
+  public var stopAll: Bool
+  public var resetGrapesAfter: TimeInterval?
 
-    public init(
-        cues: [ChimeCue] = [],
-        retirePrevious: Bool = false,
-        stopAll: Bool = false,
-        resetGrapesAfter: TimeInterval? = nil
-    ) {
-        self.cues = cues
-        self.retirePrevious = retirePrevious
-        self.stopAll = stopAll
-        self.resetGrapesAfter = resetGrapesAfter
-    }
+  public init(
+    cues: [ChimeCue] = [],
+    retirePrevious: Bool = false,
+    stopAll: Bool = false,
+    resetGrapesAfter: TimeInterval? = nil
+  ) {
+    self.cues = cues
+    self.retirePrevious = retirePrevious
+    self.stopAll = stopAll
+    self.resetGrapesAfter = resetGrapesAfter
+  }
 
-    public static let none = ChimeStep()
+  public static let none = ChimeStep()
 
-    public var isNoOp: Bool {
-        cues.isEmpty && !retirePrevious && !stopAll && resetGrapesAfter == nil
-    }
+  public var isNoOp: Bool {
+    cues.isEmpty && !retirePrevious && !stopAll && resetGrapesAfter == nil
+  }
 }
 
 public struct ChimeState: Equatable, Sendable {
-    public var label: String
-    public var grapes: Int
-    public var isTest: Bool
+  public enum Phase: Sendable { case prepare, cuartos, campanadas, feliz }
+  public var phase: Phase = .prepare
+  public var grapes = ChimeCopy.grapeCount
+  public let isTest: Bool
 
-    public init(label: String, grapes: Int, isTest: Bool) {
-        self.label = label
-        self.grapes = grapes
-        self.isTest = isTest
+  public var label: String {
+    switch phase {
+    case .prepare: ChimeCopy.prepare
+    case .cuartos: ChimeCopy.cuartos
+    case .campanadas: ChimeCopy.campanadas
+    case .feliz: ChimeCopy.feliz
     }
+  }
 }
 
-/// Year-crossing bell sequence shared by the live clock and TEST.
-///
-/// Bells are the twelve grapes: one every three seconds from 00:00:00 through
-/// 00:00:33. Preparation (bell2, cuartos, the campanadas label) belongs to
-/// 23:59 on 31 December. TEST runs that same second-of-minute script on any date.
+/// Live and rehearsal use the same script. Zero is midnight.
 public struct ChimeEngine: Sendable {
-    public private(set) var state: ChimeState
-    private var lastSecond: SecondKey?
+  public private(set) var state: ChimeState
+  private var previous: Int?
 
-    public init(isTest: Bool = false) {
-        state = ChimeState(
-            label: ChimeCopy.prepare,
-            grapes: ChimeCopy.grapeCount,
-            isTest: isTest
-        )
+  public init(isTest: Bool = false) {
+    state = ChimeState(isTest: isTest)
+  }
+
+  public mutating func setTesting(_ enabled: Bool) -> ChimeStep {
+    self = Self(isTest: enabled)
+    return ChimeStep(stopAll: !enabled)
+  }
+
+  public mutating func finishCelebrationReset() { state.grapes = ChimeCopy.grapeCount }
+
+  public mutating func tick(_ date: Date, calendar: Calendar = CivilCalendar.gregorian())
+    -> ChimeStep
+  {
+    let instant = Int(date.timeIntervalSince1970.rounded(.down))
+    guard instant != previous else { return .none }
+    defer { previous = instant }
+    let face = ClockFace(date: date, calendar: calendar)
+    guard
+      let offset = state.isTest
+        ? (face.second >= 36 ? face.second - 60 : face.second) : face.liveOffset
+    else {
+      if face.isNewYearsDay && face.hour == 0 && face.minute == 0 && face.second == 35
+        && previous == instant - 2
+      {
+        return advance(34)
+      }
+      if !face.isNewYearsDay { state.phase = .prepare }
+      return .none
     }
-
-    /// TEST STOP unloads audio and returns the instruction line. The grape count stays.
-    public mutating func setTesting(_ isTest: Bool) -> ChimeStep {
-        state.isTest = isTest
-        guard !isTest else { return .none }
-        state.label = ChimeCopy.prepare
-        return ChimeStep(stopAll: true)
+    // A delayed frame may cross a strike. Never replay a backlog on resume.
+    let elapsed = instant - (previous ?? instant)
+    if elapsed == 2, offset != -24 {
+      let missed = advance(offset - 1)
+      let current = advance(offset)
+      if current.isNoOp { return missed }
+      var combined = current
+      combined.cues = missed.cues + current.cues
+      return combined
     }
+    return advance(offset)
+  }
 
-    public mutating func finishCelebrationReset() {
-        state.grapes = ChimeCopy.grapeCount
+  private mutating func advance(_ offset: Int) -> ChimeStep {
+    switch offset {
+    case -24:
+      state.phase = .prepare
+      state.grapes = ChimeCopy.grapeCount
+      return ChimeStep(cues: [.readyBell])
+    case -16:
+      state.phase = .cuartos
+      return ChimeStep(cues: [.cuartos])
+    case -2:
+      state.phase = .campanadas
+    case 0...33:
+      state.phase = .campanadas
+      state.grapes = ChimeCopy.grapeCount - offset / 3
+      if offset.isMultiple(of: 3) {
+        return ChimeStep(cues: [.campanada], retirePrevious: offset == 0)
+      }
+    case 34:
+      state.phase = .feliz
+      state.grapes = 0
+      return ChimeStep(cues: [.cheer], resetGrapesAfter: 5)
+    default: break
     }
-
-    public mutating func tick(_ date: Date, calendar: Calendar = CivilCalendar.gregorian()) -> ChimeStep {
-        let parts = calendar.dateComponents(
-            [.year, .month, .day, .hour, .minute, .second],
-            from: date
-        )
-        guard
-            let year = parts.year,
-            let month = parts.month,
-            let day = parts.day,
-            let hour = parts.hour,
-            let minute = parts.minute,
-            let second = parts.second
-        else {
-            return .none
-        }
-
-        let key = SecondKey(year: year, month: month, day: day, hour: hour, minute: minute, second: second)
-        if lastSecond == key { return .none }
-        lastSecond = key
-
-        let inEve = month == 12 && day == 31 && hour == 23 && minute == 59
-        let inBells = month == 1 && day == 1 && hour == 0 && minute == 0 && second <= 34
-        guard state.isTest || inEve || inBells else { return .none }
-
-        var step = ChimeStep.none
-        let strikes = (second == 0 || second % 3 == 0) && second <= 33 && (month == 1 || state.isTest)
-        if strikes {
-            state.grapes = ChimeCopy.grapeCount - second / 3
-            step.cues.append(.campanada)
-        }
-
-        switch second {
-        case 0:
-            step.retirePrevious = true
-        case 34:
-            if !state.isTest && month == 12 { break }
-            step.cues.append(.cheer)
-            state.label = ChimeCopy.feliz
-            state.grapes = 0
-            step.resetGrapesAfter = 5
-        case 36:
-            if !state.isTest && month == 1 { break }
-            state.label = ChimeCopy.prepare
-            if state.isTest || minute == 59 {
-                step.cues.append(.readyBell)
-            }
-        case 44:
-            if !state.isTest && month == 1 { break }
-            step.cues.append(.cuartos)
-            state.label = ChimeCopy.cuartos
-        case 58:
-            let coming = state.isTest || (minute == 59 && month == 12)
-            state.label = coming ? ChimeCopy.campanadas : ChimeCopy.prepare
-        default:
-            break
-        }
-        return step
-    }
+    return .none
+  }
 }
 
-private struct SecondKey: Equatable {
-    var year: Int
-    var month: Int
-    var day: Int
-    var hour: Int
-    var minute: Int
-    var second: Int
+extension ClockFace {
+  public var isNewYearsDay: Bool { month == 1 && day == 1 }
+
+  // A fresh launch must not offer a tip during the recorded finale.
+  public var afterNewYearFinale: Bool {
+    isNewYearsDay && (hour > 0 || minute > 0 || second >= 47)
+  }
+
+  public var liveOffset: Int? {
+    if month == 12 && day == 31 && hour == 23 && minute == 59 && second >= 36 {
+      return second - 60
+    }
+    if isNewYearsDay && hour == 0 && minute == 0 && second <= 34 { return second }
+    return nil
+  }
 }

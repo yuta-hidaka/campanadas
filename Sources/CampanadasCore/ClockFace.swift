@@ -50,6 +50,10 @@ public struct ClockFace: Equatable, Sendable {
         (Double(second) + Double(nanosecond) / 1_000_000_000) * 6
     }
 
+    public var secondTickAngle: Double {
+        Double(second) * 6
+    }
+
     public var dateText: String {
         String(format: "%02d  %02d", month, day)
     }
@@ -57,4 +61,9 @@ public struct ClockFace: Equatable, Sendable {
     public var timeText: String {
         String(format: "%02d  %02d  %02d", hour, minute, second)
     }
+}
+
+extension ClockFace {
+  public var longHand: Double { Double(minute) * 6 + secondAngle / 60 }
+  public var shortHand: Double { Double(hour % 12) * 30 + longHand / 12 }
 }

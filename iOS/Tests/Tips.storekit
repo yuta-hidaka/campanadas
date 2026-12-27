@@ -1,0 +1,65 @@
+{
+  "identifier": "A843CA89",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1",
+      "familyShareable": false,
+      "internalID": "6123460001",
+      "localizations": [
+        {
+          "description": "Optional one-time tip",
+          "displayName": "New Year tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Pago único opcional",
+          "displayName": "Propina de Año Nuevo",
+          "locale": "es_ES"
+        },
+        {
+          "description": "任意の一回払いです",
+          "displayName": "新年のチップ",
+          "locale": "ja_JP"
+        }
+      ],
+      "productID": "com.yuta322.campanadas.tip.newyear",
+      "referenceName": "New Year tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "5",
+      "familyShareable": false,
+      "internalID": "6123460002",
+      "localizations": [
+        {
+          "description": "Optional one-time tip",
+          "displayName": "New Year tip +",
+          "locale": "en_US"
+        },
+        {
+          "description": "Pago único opcional",
+          "displayName": "Propina de Año Nuevo +",
+          "locale": "es_ES"
+        },
+        {
+          "description": "任意の一回払いです",
+          "displayName": "新年のチップ +",
+          "locale": "ja_JP"
+        }
+      ],
+      "productID": "com.yuta322.campanadas.tip.newyear.large",
+      "referenceName": "New Year support plus",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

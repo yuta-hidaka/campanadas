@@ -1,3 +1,4 @@
+#if !os(iOS)
 import CampanadasCore
 import SwiftUI
 
@@ -52,3 +53,4 @@ public struct ChimeLoopView: View {
         }
     }
 }
+#endif

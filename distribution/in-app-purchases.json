@@ -1,0 +1,73 @@
+{
+  "bundle_id": "com.yuta322.campanadas",
+  "app_apple_id": "1548170263",
+  "type": "CONSUMABLE",
+  "price_note": "Existing target values only; actual available App Store price points and current settings must be verified. No real price change performed.",
+  "products": [
+    {
+      "product_id": "com.yuta322.campanadas.tip.newyear",
+      "reference_name": "New Year Tip Small",
+      "target": {
+        "USD": 1,
+        "EUR": 1,
+        "JPY": 100
+      },
+      "localizations": {
+        "en-US": {
+          "name": "Small New Year Tip",
+          "description": "A little thank-you to the developer."
+        },
+        "es-ES": {
+          "name": "Pequeña aportación",
+          "description": "Un pequeño apoyo al desarrollador."
+        },
+        "ja": {
+          "name": "ささやかな応援",
+          "description": "開発者へのささやかな応援です。"
+        }
+      }
+    },
+    {
+      "product_id": "com.yuta322.campanadas.tip.newyear.large",
+      "reference_name": "New Year Tip Large",
+      "target": {
+        "USD": 5,
+        "EUR": 5,
+        "JPY": 500
+      },
+      "localizations": {
+        "en-US": {
+          "name": "New Year Tip",
+          "description": "A warm thank-you to the developer."
+        },
+        "es-ES": {
+          "name": "Aportación de Año Nuevo",
+          "description": "Apoya al desarrollador de la app."
+        },
+        "ja": {
+          "name": "新年の応援",
+          "description": "開発者への新年の応援です。"
+        }
+      }
+    }
+  ],
+  "choice_quantity": [
+    {
+      "product": "small",
+      "quantity": 1
+    },
+    {
+      "product": "large",
+      "quantity": 1
+    },
+    {
+      "product": "large",
+      "quantity": 2
+    },
+    {
+      "product": "large",
+      "quantity": 6,
+      "under_more": true
+    }
+  ]
+}

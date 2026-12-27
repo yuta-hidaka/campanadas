@@ -2,14 +2,11 @@ name: Swift core checks
 
 on:
   push:
-    paths:
-      - "Sources/**"
-      - "Package.swift"
-      - "assets/*.mp3"
-      - ".github/workflows/swift-core.yml"
+    branches: [main]
   pull_request:
     paths:
       - "Sources/**"
+      - "tests/**"
       - "Package.swift"
       - "assets/*.mp3"
       - ".github/workflows/swift-core.yml"
@@ -17,8 +14,8 @@ on:
 jobs:
   check:
     name: CampanadasCoreCheck
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Executable core checks
-        run: swift run CampanadasCoreCheck
+      - run: swift test
+      - run: swift run CampanadasCoreCheck

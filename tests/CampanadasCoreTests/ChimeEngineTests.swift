@@ -141,3 +141,16 @@ struct ChimeEngineTests {
         #expect(engine.state.isTest == false)
     }
 }
+
+@Test func crossingDelayedFrames() {
+    let calendar = CivilCalendar.gregorian(timeZone: TimeZone(secondsFromGMT: 0)!)
+    let midnight = CivilCalendar.date(2027, 1, 1, 0, 0, 0, calendar: calendar)
+    for skipped in [0, 3, 33, 34] {
+        var engine = ChimeEngine()
+        var cues: [ChimeCue] = []
+        for second in -1...35 where second != skipped {
+            cues += engine.tick(midnight.addingTimeInterval(Double(second)), calendar: calendar).cues
+        }
+        #expect(cues == Array(repeating: ChimeCue.campanada, count: 12) + [.cheer])
+    }
+}
